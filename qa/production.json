@@ -1,0 +1,51 @@
+{
+  "staticMetadataWithoutJavaScript": [
+    {
+      "route": "/",
+      "status": 200,
+      "title": "Chadwick Tours & Charters | Beyond the Destination",
+      "description": "Your next trip starts here. Sightseeing tours, private charters, event transportation and shuttles across Ontario and Quebec with Chadwick Tours & Charters.",
+      "ogTitle": "Chadwick Tours & Charters | Beyond the Destination",
+      "canonical": "https://chadwicktours.com/",
+      "favicon": "/favicon-Dre2WOXH.png"
+    },
+    {
+      "route": "/services/",
+      "status": 200,
+      "title": "Tours, Charters & Transportation | Chadwick",
+      "description": "Discover Niagara Falls tours, wine tasting, private charters, corporate and special event transportation, and shuttle services with Chadwick.",
+      "ogTitle": "Tours, Charters & Transportation | Chadwick",
+      "canonical": "https://chadwicktours.com/services/",
+      "favicon": "/favicon-Dre2WOXH.png"
+    },
+    {
+      "route": "/about/",
+      "status": 200,
+      "title": "About Chadwick | The People Behind the Journey",
+      "description": "Meet Chadwick Tours & Charters. With 20 years of tour experience, we are committed to friendly and courteous service across Ontario and Quebec.",
+      "ogTitle": "About Chadwick | The People Behind the Journey",
+      "canonical": "https://chadwicktours.com/about/",
+      "favicon": "/favicon-Dre2WOXH.png"
+    },
+    {
+      "route": "/faq/",
+      "status": 200,
+      "title": "Frequently Asked Questions | Chadwick",
+      "description": "Find information about Chadwick tours, service coverage, passenger capacities, pickup options and transportation inquiries.",
+      "ogTitle": "Frequently Asked Questions | Chadwick",
+      "canonical": "https://chadwicktours.com/faq/",
+      "favicon": "/favicon-Dre2WOXH.png"
+    },
+    {
+      "route": "/contact/",
+      "status": 200,
+      "title": "Contact & Request a Quote | Chadwick",
+      "description": "Plan your next journey with Chadwick Tours & Charters. Call 647-886-4503 or send an inquiry about tours, charters, events and shuttles.",
+      "ogTitle": "Contact & Request a Quote | Chadwick",
+      "canonical": "https://chadwicktours.com/contact/",
+      "favicon": "/favicon-Dre2WOXH.png"
+    }
+  ],
+  "deepLinkFontDelivery": "Bundled WOFF2 data URLs; verified in production browser suite",
+  "coreWebVitals": "Not measured or certified"
+}

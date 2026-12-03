@@ -1,0 +1,52 @@
+[
+  {
+    "page": "home",
+    "viewport": "desktop",
+    "violations": []
+  },
+  {
+    "page": "services",
+    "viewport": "desktop",
+    "violations": []
+  },
+  {
+    "page": "about",
+    "viewport": "desktop",
+    "violations": []
+  },
+  {
+    "page": "faq",
+    "viewport": "desktop",
+    "violations": []
+  },
+  {
+    "page": "contact",
+    "viewport": "desktop",
+    "violations": []
+  },
+  {
+    "page": "home",
+    "viewport": "mobile",
+    "violations": []
+  },
+  {
+    "page": "services",
+    "viewport": "mobile",
+    "violations": []
+  },
+  {
+    "page": "about",
+    "viewport": "mobile",
+    "violations": []
+  },
+  {
+    "page": "faq",
+    "viewport": "mobile",
+    "violations": []
+  },
+  {
+    "page": "contact",
+    "viewport": "mobile",
+    "violations": []
+  }
+]

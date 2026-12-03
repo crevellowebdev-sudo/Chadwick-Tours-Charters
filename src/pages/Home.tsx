@@ -1,0 +1,430 @@
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type TouchEvent,
+} from "react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import {
+  Button,
+  NextMove,
+  PageMotion,
+  RouteDrawing,
+  SectionLabel,
+  TextLink,
+} from "../components";
+import { destinations, quoteUrl, vehicles } from "../data";
+
+function DestinationExplorer() {
+  const [active, setActive] = useState(0);
+  const [previous, setPrevious] = useState(0);
+  const [transition, setTransition] = useState(0);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const touchStart = useRef(0);
+  const destination = destinations[active];
+  const select = (next: number) => {
+    const index = (next + destinations.length) % destinations.length;
+    if (index === active) return;
+    setPrevious(active);
+    setActive(index);
+    setTransition((value) => value + 1);
+  };
+  const onKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let next = index;
+    if (["ArrowRight", "ArrowDown"].includes(event.key))
+      next = (index + 1) % destinations.length;
+    else if (["ArrowLeft", "ArrowUp"].includes(event.key))
+      next = (index + destinations.length - 1) % destinations.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = destinations.length - 1;
+    else return;
+    event.preventDefault();
+    select(next);
+    tabs.current[next]?.focus();
+  };
+  const onTouchEnd = (event: TouchEvent) => {
+    const distance = touchStart.current - event.changedTouches[0].clientX;
+    if (Math.abs(distance) > 50) select(active + (distance > 0 ? 1 : -1));
+  };
+  return (
+    <section className="destinations-section" id="destinations">
+      <div className="section-container">
+        <SectionLabel number="03" light>
+          The Destination Explorer
+        </SectionLabel>
+        <div className="destination-heading">
+          <h2 data-reveal="heading">
+            FAMILIAR ROADS.
+            <br />
+            <span>NEW PERSPECTIVES.</span>
+          </h2>
+          <p>
+            From Niagara to Qu&eacute;bec City.
+            <br />
+            Explore our service coverage across
+            <br className="desktop-only" /> Ontario and Quebec.
+          </p>
+        </div>
+        <div className="destination-explorer">
+          <div
+            className="destination-index"
+            role="tablist"
+            aria-label="Explore destinations"
+            aria-orientation="vertical"
+          >
+            {destinations.map((item, index) => (
+              <button
+                key={item.name}
+                ref={(el) => {
+                  tabs.current[index] = el;
+                }}
+                id={`destination-tab-${index}`}
+                role="tab"
+                aria-selected={active === index}
+                aria-controls="destination-panel"
+                tabIndex={active === index ? 0 : -1}
+                onKeyDown={(event) => onKey(event, index)}
+                onClick={() => select(index)}
+                className={active === index ? "is-active" : ""}
+              >
+                <span className="mono">0{index + 1}</span>
+                <span>{item.name}</span>
+                <ArrowUpRight size={18} strokeWidth={1.5} />
+              </button>
+            ))}
+          </div>
+          <div
+            className="destination-visual"
+            role="tabpanel"
+            id="destination-panel"
+            aria-labelledby={`destination-tab-${active}`}
+            onTouchStart={(event) => {
+              touchStart.current = event.touches[0].clientX;
+            }}
+            onTouchEnd={onTouchEnd}
+          >
+            <img
+              className="destination-image previous-image"
+              src={`/images/${destinations[previous].image}.webp`}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              width="1400"
+              height="1100"
+            />
+            <img
+              key={transition}
+              className={`destination-image ${transition ? "image-arrive" : ""}`}
+              src={`/images/${destination.image}.webp`}
+              alt={destination.alt}
+              width="1400"
+              height="1100"
+              loading="lazy"
+            />
+            <div className="destination-image-shade" />
+            <div className="destination-topline">
+              <span className="mono">
+                {destination.region.toUpperCase()}, CANADA
+              </span>
+              <span className="mono">0{active + 1} / 08</span>
+            </div>
+            <div className="destination-caption">
+              <h3 key={active} className="title-arrive">
+                {destination.name}
+              </h3>
+              <div className="gallery-controls">
+                <button
+                  onClick={() => select(active - 1)}
+                  aria-label="Previous destination"
+                >
+                  <ArrowLeft size={20} />
+                </button>
+                <button
+                  onClick={() => select(active + 1)}
+                  aria-label="Next destination"
+                >
+                  <ArrowRight size={20} />
+                </button>
+              </div>
+            </div>
+            <div className="destination-progress" role="presentation">
+              <span
+                style={{
+                  width: `${((active + 1) / destinations.length) * 100}%`,
+                }}
+              />
+            </div>
+          </div>
+        </div>
+        <div className="destination-footnote">
+          <span>Great places. One connected journey.</span>
+          <span>Service coverage, not a scheduled tour list.</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FleetShowroom() {
+  const [active, setActive] = useState(0);
+  const vehicle = vehicles[active];
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  useEffect(() => {
+    vehicles.forEach((item) => {
+      const image = new Image();
+      image.src = `/images/${item.image}.webp`;
+    });
+  }, []);
+  const keyboard = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let next = index;
+    if (event.key === "ArrowRight") next = (index + 1) % vehicles.length;
+    else if (event.key === "ArrowLeft")
+      next = (index + vehicles.length - 1) % vehicles.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = vehicles.length - 1;
+    else return;
+    event.preventDefault();
+    setActive(next);
+    refs.current[next]?.focus();
+  };
+  return (
+    <section className="fleet-section section-container" id="fleet">
+      <SectionLabel number="04">The Fleet Showroom</SectionLabel>
+      <div className="fleet-heading">
+        <h2 data-reveal="heading">
+          THE RIGHT RIDE.
+          <br />
+          FOR YOUR JOURNEY.
+        </h2>
+        <p>
+          Different groups. Different journeys.
+          <br />
+          Find the vehicle for yours.
+        </p>
+      </div>
+      <div className="fleet-tabs" role="tablist" aria-label="Choose a vehicle">
+        {vehicles.map((item, index) => (
+          <button
+            key={item.name}
+            ref={(el) => {
+              refs.current[index] = el;
+            }}
+            id={`fleet-tab-${index}`}
+            role="tab"
+            aria-selected={active === index}
+            tabIndex={active === index ? 0 : -1}
+            aria-controls="fleet-panel"
+            onKeyDown={(event) => keyboard(event, index)}
+            onClick={() => setActive(index)}
+            className={active === index ? "is-active" : ""}
+          >
+            <span className="mono">0{index + 1}</span>
+            <span>{item.short}</span>
+            <ArrowUpRight size={18} />
+          </button>
+        ))}
+      </div>
+      <div
+        className="fleet-showroom"
+        id="fleet-panel"
+        role="tabpanel"
+        aria-labelledby={`fleet-tab-${active}`}
+      >
+        <div className={`fleet-image-wrap fleet-image-${vehicle.image}`}>
+          <img
+            key={vehicle.image}
+            className="fleet-image image-arrive"
+            src={`/images/${vehicle.image}.webp`}
+            alt={vehicle.alt}
+            width="1300"
+            height="850"
+            loading="lazy"
+          />
+          <span className="fleet-image-caption mono">{vehicle.note}</span>
+        </div>
+        <div className="fleet-specification" key={vehicle.name}>
+          <div className="capacity">
+            <span className="capacity-number title-arrive">
+              {vehicle.capacity}
+            </span>
+            <div>
+              <span className="mono">PASSENGERS</span>
+              <small>Excluding the driver</small>
+            </div>
+          </div>
+          <h3 className="title-arrive">{vehicle.name}</h3>
+          <p>{vehicle.description}</p>
+          <Button to={quoteUrl("private-charter")} variant="dark">
+            Request a Quote
+          </Button>
+        </div>
+      </div>
+      <div className="fleet-bottomline">
+        <span className="mono">CHADWICK TOURS &amp; CHARTERS</span>
+        <span className="mono">YOUR GROUP. OUR FLEET.</span>
+      </div>
+    </section>
+  );
+}
+
+export default function Home() {
+  return (
+    <PageMotion className="home-page">
+      <section className="home-hero">
+        <img
+          className="hero-photo"
+          src="/images/hero.webp"
+          alt="Niagara Falls and the river winding through the Canadian autumn landscape"
+          width="1200"
+          height="627"
+          fetchPriority="high"
+        />
+        <div className="home-hero-shade" />
+        <div className="hero-content">
+          <div className="hero-concept">
+            <span className="hero-rule" />
+            <span>BEYOND THE DESTINATION</span>
+          </div>
+          <h1>
+            <span className="hero-line">
+              <span>YOUR NEXT TRIP</span>
+            </span>
+            <span className="hero-line">
+              <span>STARTS HERE.</span>
+            </span>
+          </h1>
+          <p className="hero-support">
+            Explore Ontario and Quebec with Chadwick Tours &amp; Charters. From
+            sightseeing tours to private charters and shuttles, we help you get
+            where you’re going. Choose from passenger vans and a motorcoach with
+            seating for 14 to 54 passengers.
+          </p>
+          <div className="hero-invitation">
+            <p className="hero-invitation-title">Where would you like to go next?</p>
+            <p>Find a tour or let’s plan a trip around your itinerary.</p>
+          </div>
+          <div className="hero-actions">
+            <Button to="/services/">Explore Our Services</Button>
+            <Button to={quoteUrl()} variant="text">
+              Request a Quote
+            </Button>
+          </div>
+        </div>
+        <a
+          href="#movement"
+          className="hero-scroll"
+          aria-label="Discover the Chadwick journey"
+        >
+          <ArrowDown size={17} strokeWidth={1.5} />
+          <span className="mono">THE JOURNEY STARTS BELOW</span>
+        </a>
+        <div className="hero-edge-line" />
+      </section>
+      <section className="movement-section section-container" id="movement">
+        <SectionLabel number="02">Movement With Purpose</SectionLabel>
+        <div className="movement-heading">
+          <h2 data-reveal="heading">
+            TOURS, CHARTERS
+            <br />
+            AND SHUTTLES FOR
+            <br />
+            <span>EVERY OCCASION.</span>
+          </h2>
+          <div className="movement-intro">
+            <span className="editorial-star" aria-hidden="true">
+              <ArrowUpRight strokeWidth={0.8} />
+            </span>
+            <p>
+              The destination is only
+              <br />
+              part of the story.
+            </p>
+          </div>
+        </div>
+        <div className="movement-story">
+          <div
+            className="journey-photo-sequence movement-photo"
+            role="region"
+            aria-label="The journey: departure, people and destination. Swipe or scroll horizontally on touch devices."
+            tabIndex={0}
+            data-reveal="image"
+          >
+            <div className="journey-photo-track">
+              <figure>
+                <img
+                  src="/images/sprinter.webp"
+                  width="1200"
+                  height="900"
+                  alt="The departure: Chadwick's black Mercedes-Benz Sprinter on a tree-lined driveway"
+                  loading="lazy"
+                />
+                <figcaption className="mono">01 / THE DEPARTURE</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="/images/travellers.webp"
+                  width="1200"
+                  height="900"
+                  alt="The journey: two travellers enjoying their ride with Chadwick"
+                  loading="lazy"
+                />
+                <figcaption className="mono">02 / THE PEOPLE</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="/images/falls-authentic.webp"
+                  width="1200"
+                  height="900"
+                  alt="The destination: the spectacular waters of Niagara Falls"
+                  loading="lazy"
+                />
+                <figcaption className="mono">03 / THE DESTINATION</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div className="movement-copy">
+            <span className="mono">WELCOME ABOARD</span>
+            <h3>
+              Good journeys start
+              <br />
+              with good people.
+            </h3>
+            <p>
+              Explore Ontario and Quebec with Chadwick Tours &amp; Charters.
+              Whether you’re travelling solo, planning an outing with friends,
+              or arranging transportation for a corporate event, we offer tours,
+              private charters, and shuttle services for local outings and
+              long-distance trips.
+            </p>
+            <p>
+              We can take you to destinations across both provinces, including
+              Niagara Falls, Windsor, Hamilton, Toronto, Kingston, Ottawa,
+              Montréal, and Québec City.
+            </p>
+            <TextLink to="/about/">Get to know Chadwick</TextLink>
+          </div>
+        </div>
+        <div className="movement-links">
+          <Link to="/services/#niagara-falls-tour">
+            <span>Sightseeing &amp; Experiences</span>
+            <ArrowUpRight size={23} />
+          </Link>
+          <Link to="/services/#private-charter">
+            <span>Private &amp; Corporate Travel</span>
+            <ArrowUpRight size={23} />
+          </Link>
+          <Link to="/services/#special-event">
+            <span>Special Events &amp; Shuttles</span>
+            <ArrowUpRight size={23} />
+          </Link>
+        </div>
+        <RouteDrawing />
+      </section>
+      <DestinationExplorer />
+      <FleetShowroom />
+      <NextMove />
+    </PageMotion>
+  );
+}
