@@ -389,7 +389,7 @@ try {
     process.execPath,
     ["node_modules/vite/bin/vite.js", "--host", "127.0.0.1", "--port", "5174"],
     {
-      env: { ...process.env, VITE_FORMSPREE_FORM_ID: "testonly" },
+      env: { ...process.env, VITE_GOOGLE_SCRIPT_URL: "https://script.google.com/macros/s/testonly/exec" },
       stdio: "ignore",
     },
   );
@@ -402,7 +402,7 @@ try {
   }
   let accepted = false,
     payload = "";
-  await page.route("https://formspree.io/f/testonly", async (route) => {
+  await page.route("https://script.google.com/macros/s/testonly/exec", async (route) => {
     payload = route.request().postData() || "";
     await new Promise((resolve) => setTimeout(resolve, 250));
     await route.fulfill({
@@ -422,6 +422,7 @@ try {
   await page
     .locator("#message")
     .fill("Automated fixture only. Not a real inquiry.");
+  await page.locator("#terms-accepted").check();
   await page.getByRole("button", { name: "Send Message", exact: true }).click();
   check(
     await page.getByRole("button", { name: "Sending Message" }).isDisabled(),
@@ -429,7 +430,7 @@ try {
   );
   await page.locator(".form-error").waitFor();
   check(
-    (await page.locator(".form-success").count()) === 0,
+    !(await page.locator(".form-success").isVisible()),
     "Rejected delivery cannot produce success",
   );
   accepted = true;
@@ -442,9 +443,9 @@ try {
     "Confirmed acceptance branch displays exact approved success copy",
   );
   check(
-    payload.includes("Website General Inquiry") &&
-      payload.includes("Private Charter"),
-    "Delivery payload contains required subject and service label",
+    new URLSearchParams(payload).get("service") === "private-charter" &&
+      new URLSearchParams(payload).get("termsAccepted") === "yes",
+    "Delivery payload contains service ID and consent",
   );
   const unexpectedErrors = consoleErrors.filter(
     (message) => !message.includes("422 (Unprocessable Entity)"),

@@ -1,0 +1,245 @@
+{
+  "results": [
+    {
+      "width": 320,
+      "route": "/",
+      "controls": 44,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 320,
+      "route": "/services/",
+      "controls": 36,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 320,
+      "route": "/about/",
+      "controls": 24,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 320,
+      "route": "/faq/",
+      "controls": 35,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 320,
+      "route": "/contact/",
+      "controls": 37,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "controls": 44,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "route": "/services/",
+      "controls": 36,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "route": "/about/",
+      "controls": 23,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "route": "/faq/",
+      "controls": 35,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "route": "/contact/",
+      "controls": 37,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 768,
+      "route": "/",
+      "controls": 46,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 768,
+      "route": "/services/",
+      "controls": 37,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 768,
+      "route": "/about/",
+      "controls": 25,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 768,
+      "route": "/faq/",
+      "controls": 36,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 768,
+      "route": "/contact/",
+      "controls": 38,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "route": "/",
+      "controls": 50,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "route": "/services/",
+      "controls": 41,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "route": "/about/",
+      "controls": 29,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "route": "/faq/",
+      "controls": 40,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "route": "/contact/",
+      "controls": 41,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "controls": 50,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "route": "/services/",
+      "controls": 40,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "route": "/about/",
+      "controls": 28,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "route": "/faq/",
+      "controls": 39,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "route": "/contact/",
+      "controls": 40,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "route": "/",
+      "controls": 49,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "route": "/services/",
+      "controls": 40,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "route": "/about/",
+      "controls": 28,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "route": "/faq/",
+      "controls": 39,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "route": "/contact/",
+      "controls": 40,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    }
+  ],
+  "errors": []
+}

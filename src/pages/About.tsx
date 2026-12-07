@@ -14,6 +14,7 @@ export default function About() {
       <PageHero
         image="sprinter"
         alt="Chadwick's Mercedes-Benz Sprinter in a leafy Canadian setting"
+        video="about"
         lines={["About Chadwick", "Tours & Charters"]}
         className="about-hero"
       />
@@ -35,15 +36,14 @@ export default function About() {
               <span>A WORLD OF DIFFERENCE.</span>
             </h2>
             <p className="large-body">
-              With 20 years of experience providing breathtaking tour services
-              for international tourists, we&apos;re dedicated to making your
-              stay in Niagara Falls an unforgettable experience.
+              From the moment we pick you up, you can settle in and enjoy the ride.
             </p>
             <p>
-              Our goal is to establish a reputation for providing high-quality,
-              enjoyable, and safe tours that make us the leader in the Niagara
-              area&apos;s sightseeing/tour market. We are committed to offering
-              friendly and courteous service to our clients.
+              With 20 years of experience welcoming travellers, we know how much
+              the little things matter. A friendly greeting when you board. A
+              courteous driver who makes your group feel welcome. A guide who
+              gets everyone laughing along the way. Those are the details our
+              guests remember and the care we bring to every trip.
             </p>
           </div>
         </div>
@@ -59,15 +59,14 @@ export default function About() {
         </div>
         <div className="about-people-story">
           <SectionLabel number="02">The Chadwick Approach</SectionLabel>
-          <blockquote data-reveal="heading">
-            &ldquo;We are committed to offering friendly and courteous service
-            to our clients.&rdquo;
-          </blockquote>
           <p>
-            Customer satisfaction is our top priority. Tourists will be able to
-            enjoy all the natural beauty of Niagara Falls without worrying about
-            planning their own itinerary. This is an excellent way to make the
-            most of their trip.
+            Whether you’re meeting family at the airport, getting your team to a
+            company outing, or bringing wedding guests from the hotel to the
+            reception, we help you plan the ride around your day. We offer private
+            charters and long-distance group transportation across Ontario and
+            Quebec, corporate and special event transportation, and local shuttles
+            with airport pickups and drop-offs. You can also join us for Niagara
+            Falls sightseeing and wine tasting tours.
           </p>
           <Photo
             name="journey"
@@ -91,12 +90,13 @@ export default function About() {
             </h2>
             <div>
               <p className="large-body">
-                Sightseeing tours. Private charters. Corporate and special
-                events. Shuttle services.
+                Our passenger vans and motorcoach offer seating for 14 to 54
+                passengers.
               </p>
               <p>
-                From Niagara Falls to Qu&eacute;bec City, get in touch to
-                discuss your next journey with Chadwick Tours &amp; Charters.
+                Tell us where you’re headed, when you need to be there, and who’s
+                coming. We’ll help you choose the vehicle and plan the pickups,
+                stops, and ride home.
               </p>
               <Button to={quoteUrl()}>Request a Quote</Button>
             </div>

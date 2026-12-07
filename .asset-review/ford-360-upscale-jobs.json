@@ -1,0 +1,149 @@
+{
+  "prompt": "Edit target: this original frame of a white Ford E-350 passenger van 360-degree sequence. UPSCALE ONLY to approximately 4x resolution, 1092 x 604 pixels, keeping the original landscape aspect ratio. Preserve EXACT vehicle geometry, camera angle, silhouette, position, size in frame, orientation, crop, window/door count and shapes, wheels and hubcaps, lights, grille, mirrors, white paint, background and shadows. Do NOT redesign, rotate, reframe, move, change perspective, add elements or stylize. Conservatively restore crisp natural photographic details and reduce compression fuzz. Keep white studio background clean. The frame must fit consistently with the other 35 original rotation frames: angle and framing fidelity are critical. Return this single enhanced frame only.",
+  "frames": [
+    {
+      "frame": "00",
+      "path": "C:/Users/Admin/.codex/generated_images/01a24bba-dd4b-79e0-bdc6-de54d82db02a/exec-568be1b0-69c7-4a09-91b7-3ed47b1e7188.png"
+    },
+    {
+      "frame": "01",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-c32b0170-6b2b-4b6b-9889-ad27dae0de89.png"
+    },
+    {
+      "frame": "02",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-2fc3955f-6e27-4a35-86fb-9b56e17f3594.png"
+    },
+    {
+      "frame": "03",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-550cb354-2c52-46cc-91b7-d7bedb87bc04.png"
+    },
+    {
+      "frame": "04",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-e1970faf-ead5-47d1-ac4e-4831a1d8a9a8.png"
+    },
+    {
+      "frame": "05",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-e2536732-e049-4610-9bcf-0ca41a82e5bd.png"
+    },
+    {
+      "frame": "06",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-dc705f70-6991-4d14-993a-0c3047a093d1.png"
+    },
+    {
+      "frame": "07",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-e5bb9501-eebd-457a-888c-f890ee85c12f.png"
+    },
+    {
+      "frame": "08",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-6ea2473e-19ce-4d91-9f6a-9e13dbe0c164.png"
+    },
+    {
+      "frame": "09",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-c0754a2c-4a07-4d4a-8f19-b0da6845b4ee.png"
+    },
+    {
+      "frame": "10",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-ce59707e-e569-4911-9d47-855be38cdd14.png"
+    },
+    {
+      "frame": "11",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-25541d74-430b-46f6-9e0b-9ecb44b63260.png"
+    },
+    {
+      "frame": "12",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-a6140847-2ab0-409e-8105-520dfe8f99f4.png"
+    },
+    {
+      "frame": "13",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-1db5c2b3-12b7-4289-9315-6b6eec1322d1.png"
+    },
+    {
+      "frame": "14",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-5f4bdb2b-a6fc-48f8-8f40-a275b3aad453.png"
+    },
+    {
+      "frame": "15",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-cb4ad0d2-b774-4753-98f2-c426f1fdcf77.png"
+    },
+    {
+      "frame": "16",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-0d75a74d-32f0-4357-a7e0-0bad38cbcdab.png"
+    },
+    {
+      "frame": "17",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-dce79cac-0b64-4125-9247-5c3eafbe07a6.png"
+    },
+    {
+      "frame": "18",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-01b9e661-1ffb-4383-9b71-8236c4d08e7f.png"
+    },
+    {
+      "frame": "19",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-eb43c5a6-de1c-4885-a3d2-573d1dd6b704.png"
+    },
+    {
+      "frame": "20",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-a55c7c47-49e6-47cf-a954-cfc291d21200.png"
+    },
+    {
+      "frame": "21",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-220f1a45-1e5a-410a-aa60-184d8233753a.png"
+    },
+    {
+      "frame": "22",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-d248159c-3013-458d-9b72-ac6df80a8b7f.png"
+    },
+    {
+      "frame": "23",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-fa3a1369-113d-4ed0-a322-2dfe7d0da207.png"
+    },
+    {
+      "frame": "24",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-bb75a2e6-a656-4e1c-a8f8-05490d3e3c3c.png"
+    },
+    {
+      "frame": "25",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-932085e5-4c4a-47e5-baed-4a11a1f0097b.png"
+    },
+    {
+      "frame": "26",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-fb2ac425-4418-463e-915d-4b1abbefc010.png"
+    },
+    {
+      "frame": "27",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-b34db21e-2a2b-4068-b867-0775738f6475.png"
+    },
+    {
+      "frame": "28",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-1bde94ec-b350-4429-a421-d2cc1dbf9acf.png"
+    },
+    {
+      "frame": "29",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-adf94f1d-d146-4ede-831d-951573bc94b2.png"
+    },
+    {
+      "frame": "30",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-bec5f0b0-5a2f-470b-8166-93baa334193e.png"
+    },
+    {
+      "frame": "31",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-b9135304-61f3-43d8-b66e-a5022b159fd0.png"
+    },
+    {
+      "frame": "32",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-fad6d5bb-a6d3-47bb-aa8a-10ed90a7c365.png"
+    },
+    {
+      "frame": "33",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-acdcf7a1-a4e6-406c-9da5-11268dddeba2.png"
+    },
+    {
+      "frame": "34",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-a5b3d352-b37b-4aa2-a339-f00ca1410db5.png"
+    },
+    {
+      "frame": "35",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-4c5953fe-710a-43bc-9b4f-80b1dd40f69c.png"
+    }
+  ]
+}

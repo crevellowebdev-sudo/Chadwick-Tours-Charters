@@ -37,10 +37,12 @@ export default function Contact() {
   const formRef = useRef<HTMLFormElement>(null);
   const controllerRef = useRef<AbortController | null>(null);
   const successRef = useRef<HTMLDialogElement>(null);
-  const formId = (import.meta as ImportMeta & { env: Record<string, string> })
-    .env.VITE_FORMSPREE_FORM_ID;
+  const requestIdRef = useRef("");
+  const scriptUrl = (import.meta as ImportMeta & { env: Record<string, string> })
+    .env.VITE_GOOGLE_SCRIPT_URL?.trim();
+  const deliveryConfigured = !!scriptUrl && /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(scriptUrl);
   const canPreviewSuccess =
-    (import.meta as ImportMeta & { env: { DEV: boolean } }).env.DEV && !formId;
+    (import.meta as ImportMeta & { env: { DEV: boolean } }).env.DEV && !deliveryConfigured;
 
   useEffect(() => {
     const service = search.get("service") || "";
@@ -64,12 +66,14 @@ export default function Contact() {
     };
   }, [status]);
   const change = (field: keyof Fields, value: string) => {
+    requestIdRef.current = "";
     setFields((old) => ({ ...old, [field]: value }));
     setErrors((old) => ({ ...old, [field]: undefined }));
     if (status === "error") setStatus("idle");
   };
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (status === "loading") return;
     const nextErrors: Errors = {};
     if (!fields.name.trim()) nextErrors.name = "Please enter your full name.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email))
@@ -92,7 +96,7 @@ export default function Contact() {
         ?.focus();
       return;
     }
-    if (!formId || !/^[a-zA-Z0-9]+$/.test(formId)) {
+    if (!deliveryConfigured) {
       setStatus("error");
       setErrorMessage(
         "Online message delivery is not connected yet. Your message has not been sent. Please call us or use the email draft below to send your inquiry directly.",
@@ -102,22 +106,21 @@ export default function Contact() {
     setStatus("loading");
     const controller = new AbortController();
     controllerRef.current = controller;
-    const timeout = window.setTimeout(() => controller.abort(), 15000);
+    const timeout = window.setTimeout(() => controller.abort(), 30000);
     try {
-      const data = new FormData(event.currentTarget);
-      data.set("_subject", "Website General Inquiry");
+      const data = new URLSearchParams();
+      for (const [key, value] of new FormData(event.currentTarget)) {
+        if (typeof value === "string") data.set(key, value);
+      }
+      requestIdRef.current ||= crypto.randomUUID();
+      data.set("request_id", requestIdRef.current);
       data.set("terms_version", termsVersion);
       data.set("privacy_acknowledged", "yes");
       data.set("privacy_version", privacyVersion);
-      data.set(
-        "service",
-        inquiryOptions.find((option) => option.value === fields.service)
-          ?.label || "General Inquiry",
-      );
-      const response = await fetch(`https://formspree.io/f/${formId}`, {
+      const response = await fetch(scriptUrl!, {
         method: "POST",
         body: data,
-        headers: { Accept: "application/json" },
+        redirect: "follow",
         signal: controller.signal,
       });
       const result = await response.json();
@@ -126,6 +129,7 @@ export default function Contact() {
       setStatus("success");
       setFields(emptyFields);
       setTermsAccepted(false);
+      requestIdRef.current = "";
     } catch {
       setStatus("error");
       setErrorMessage(
@@ -185,7 +189,7 @@ export default function Contact() {
               other travel detail.
             </p>
             <p className="form-required-note">All fields marked <span>*</span> are required.</p>
-            {!formId && (
+            {!deliveryConfigured && (
               <p className="delivery-note">
                 Online delivery is not connected in this preview. You can
                 prepare your inquiry below, or{" "}
@@ -253,6 +257,7 @@ export default function Contact() {
                   id="full-name"
                   name="name"
                   autoComplete="name"
+                  maxLength={120}
                   value={fields.name}
                   onChange={(e) => change("name", e.target.value)}
                   required
@@ -276,6 +281,7 @@ export default function Contact() {
                     name="email"
                     type="email"
                     autoComplete="email"
+                    maxLength={254}
                     value={fields.email}
                     onChange={(e) => change("email", e.target.value)}
                     required
@@ -298,6 +304,7 @@ export default function Contact() {
                     name="phone"
                     type="tel"
                     autoComplete="tel"
+                    maxLength={25}
                     value={fields.phone}
                     onChange={(e) => change("phone", e.target.value)}
                     required
@@ -346,6 +353,7 @@ export default function Contact() {
                   id="message"
                   name="message"
                   rows={4}
+                  maxLength={5000}
                   value={fields.message}
                   onChange={(e) => change("message", e.target.value)}
                   required

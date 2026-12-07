@@ -1,0 +1,1 @@
+Open index.html with Live Server. 36 AI-generated approximate angles, extracted from a contact sheet. Frames are 368 x 207 canvases with roughly 200 pixels of original detail; not HD. Angle values are nominal. No external libraries required.

@@ -13,6 +13,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { company, gmailComposeUrl, navigation, pageMeta, quoteUrl, services } from "./data";
 import PolicyDialog from "./PolicyDialog";
 import type { PolicyName } from "./terms";
+import { imageProps } from "./imageProps";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,10 +22,20 @@ export function BackToTop() {
   const location = useLocation();
 
   useEffect(() => {
-    const update = () => setVisible(window.scrollY > 400);
+    const update = () => {
+      const footer = document.querySelector('.site-footer');
+      setVisible(
+        window.scrollY > 400 &&
+        (!footer || footer.getBoundingClientRect().top >= window.innerHeight),
+      );
+    };
     update();
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, [location.key]);
 
   if (!visible) return null;
@@ -113,10 +124,8 @@ export function Photo({
       data-reveal={reveal ? "image" : undefined}
     >
       <img
-        src={`/images/${name}.webp`}
+        {...imageProps(name, className.includes('next-move') || className.includes('charter') ? '100vw' : '(max-width: 767px) 100vw, 60vw')}
         alt={alt}
-        width="1600"
-        height="1100"
         loading={eager ? "eager" : "lazy"}
         decoding="async"
         fetchPriority={eager ? "high" : "auto"}
@@ -416,24 +425,39 @@ export function PageHero({
   alt,
   label,
   lines,
+  video,
   className = "",
 }: {
   image: string;
   alt: string;
   label?: string;
   lines: string[];
+  video?: string;
   className?: string;
 }) {
   return (
     <section className={`page-hero ${className}`}>
-      <img
-        className="hero-photo"
-        src={`/images/${image}.webp`}
-        alt={alt}
-        width="1800"
-        height="1100"
-        fetchPriority="high"
-      />
+      {video ? (
+        <video
+          className="hero-video"
+          poster={`/images/${image}.webp`}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label={alt}
+        >
+          <source src={`/videos/${video}.mp4`} type="video/mp4" />
+        </video>
+      ) : (
+        <img
+          className="hero-photo"
+          {...imageProps(image, '100vw')}
+          alt={alt}
+          fetchPriority="high"
+        />
+      )}
       <div className="page-hero-shade" />
       <div className="page-hero-content">
         {label && <SectionLabel light>{label}</SectionLabel>}

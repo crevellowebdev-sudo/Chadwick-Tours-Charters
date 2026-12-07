@@ -17,6 +17,7 @@ export default function Services() {
       <PageHero
         image="hero"
         alt="A panoramic view of Niagara Falls and the Canadian landscape"
+        video="service"
         label="Chadwick / Our Services"
         lines={["CHOOSE YOUR", "JOURNEY."]}
       />

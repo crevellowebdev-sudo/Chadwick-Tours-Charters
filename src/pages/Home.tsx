@@ -16,6 +16,18 @@ import {
   TextLink,
 } from "../components";
 import { destinations, quoteUrl, vehicles } from "../data";
+import { imageProps } from "../imageProps";
+import Vehicle360Viewer from "../Vehicle360Viewer";
+
+const destinationVideos: Record<string, string> = {
+  "Niagara Falls": "/videos/niagara-falls.mp4",
+  Windsor: "/videos/windsor.mp4",
+  Hamilton: "/videos/hamilton.mp4",
+  Toronto: "/videos/toronto.mp4",
+  Kingston: "/videos/kingston.mp4",
+  Ottawa: "/videos/ottawa.mp4",
+  "Québec City": "/videos/quebec.mp4",
+};
 
 function DestinationExplorer() {
   const [active, setActive] = useState(0);
@@ -23,7 +35,26 @@ function DestinationExplorer() {
   const [transition, setTransition] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const touchStart = useRef(0);
+  const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
+  const [failedVideos, setFailedVideos] = useState<Record<string, boolean>>({});
+  const [readyVideos, setReadyVideos] = useState<Record<string, boolean>>({});
   const destination = destinations[active];
+  const videoSrc = destinationVideos[destination.name];
+  const showVideo = Boolean(videoSrc) && !failedVideos[destination.name];
+  useEffect(() => {
+    Object.entries(videoRefs.current).forEach(([name, el]) => {
+      if (!el) return;
+      if (name === destination.name) {
+        el.play().catch(() => {});
+      } else {
+        el.pause();
+      }
+    });
+  }, [destination.name]);
+  const markReady = (name: string) =>
+    setReadyVideos((prev) => (prev[name] ? prev : { ...prev, [name]: true }));
+  const markFailed = (name: string) =>
+    setFailedVideos((prev) => (prev[name] ? prev : { ...prev, [name]: true }));
   const select = (next: number) => {
     const index = (next + destinations.length) % destinations.length;
     if (index === active) return;
@@ -107,22 +138,42 @@ function DestinationExplorer() {
           >
             <img
               className="destination-image previous-image"
-              src={`/images/${destinations[previous].image}.webp`}
+              {...imageProps(destinations[previous].image)}
               alt=""
               aria-hidden="true"
               loading="lazy"
-              width="1400"
-              height="1100"
             />
-            <img
-              key={transition}
-              className={`destination-image ${transition ? "image-arrive" : ""}`}
-              src={`/images/${destination.image}.webp`}
-              alt={destination.alt}
-              width="1400"
-              height="1100"
-              loading="lazy"
-            />
+            {!showVideo && (
+              <img
+                key={transition}
+                className={`destination-image ${transition ? "image-arrive" : ""}`}
+                {...imageProps(destination.image)}
+                alt={destination.alt}
+                loading="lazy"
+              />
+            )}
+            {Object.entries(destinationVideos).map(([name, src]) => {
+              const isActive = name === destination.name;
+              return (
+                <video
+                  key={name}
+                  ref={(el) => {
+                    videoRefs.current[name] = el;
+                  }}
+                  className={`destination-image destination-video ${isActive ? "is-active" : ""} ${readyVideos[name] ? "is-ready" : ""}`}
+                  src={src}
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  aria-hidden="true"
+                  onCanPlay={() => markReady(name)}
+                  onPlaying={() => markReady(name)}
+                  onLoadedData={() => markReady(name)}
+                  onError={() => markFailed(name)}
+                />
+              );
+            })}
             <div className="destination-image-shade" />
             <div className="destination-topline">
               <span className="mono">
@@ -233,16 +284,20 @@ function FleetShowroom() {
         aria-labelledby={`fleet-tab-${active}`}
       >
         <div className={`fleet-image-wrap fleet-image-${vehicle.image}`}>
-          <img
-            key={vehicle.image}
-            className="fleet-image image-arrive"
-            src={`/images/${vehicle.image}.webp`}
-            alt={vehicle.alt}
-            width="1300"
-            height="850"
-            loading="lazy"
-          />
-          <span className="fleet-image-caption mono">{vehicle.note}</span>
+          {vehicle.image === 'ford' || vehicle.image === 'sprinter' || vehicle.image === 'prevost' ? (
+            <Vehicle360Viewer key={vehicle.image} vehicle={vehicle.image} />
+          ) : (
+            <>
+              <img
+                key={vehicle.image}
+                className="fleet-image image-arrive"
+                {...imageProps(vehicle.image, '(max-width: 767px) 100vw, 65vw')}
+                alt={vehicle.alt}
+                loading="lazy"
+              />
+              <span className="fleet-image-caption mono">{vehicle.note}</span>
+            </>
+          )}
         </div>
         <div className="fleet-specification" key={vehicle.name}>
           <div className="capacity">
@@ -275,10 +330,8 @@ export default function Home() {
       <section className="home-hero">
         <img
           className="hero-photo"
-          src="/images/hero.webp"
+          {...imageProps('hero', '100vw')}
           alt="Niagara Falls and the river winding through the Canadian autumn landscape"
-          width="1200"
-          height="627"
           fetchPriority="high"
         />
         <div className="home-hero-shade" />
@@ -354,9 +407,7 @@ export default function Home() {
             <div className="journey-photo-track">
               <figure>
                 <img
-                  src="/images/sprinter.webp"
-                  width="1200"
-                  height="900"
+                  {...imageProps('sprinter')}
                   alt="The departure: Chadwick's black Mercedes-Benz Sprinter on a tree-lined driveway"
                   loading="lazy"
                 />
@@ -364,9 +415,7 @@ export default function Home() {
               </figure>
               <figure>
                 <img
-                  src="/images/travellers.webp"
-                  width="1200"
-                  height="900"
+                  {...imageProps('travellers')}
                   alt="The journey: two travellers enjoying their ride with Chadwick"
                   loading="lazy"
                 />
@@ -374,9 +423,7 @@ export default function Home() {
               </figure>
               <figure>
                 <img
-                  src="/images/falls-authentic.webp"
-                  width="1200"
-                  height="900"
+                  {...imageProps('falls-authentic')}
                   alt="The destination: the spectacular waters of Niagara Falls"
                   loading="lazy"
                 />
@@ -403,7 +450,9 @@ export default function Home() {
               Niagara Falls, Windsor, Hamilton, Toronto, Kingston, Ottawa,
               Montréal, and Québec City.
             </p>
-            <TextLink to="/about/">Get to know Chadwick</TextLink>
+            <TextLink to="/about/">
+              Get to know Chadwick Tours &amp; Charters
+            </TextLink>
           </div>
         </div>
         <div className="movement-links">

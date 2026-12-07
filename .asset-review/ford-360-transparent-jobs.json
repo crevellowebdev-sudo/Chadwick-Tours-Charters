@@ -1,0 +1,45 @@
+{
+  "prompt": "Use case: background-extraction. Edit target: this exact Ford E-350 360-degree viewer frame. Remove ONLY the entire studio background, floor, all ground shadows, dark spots/marks and detached artifacts, replacing them with genuine alpha transparency. Preserve the van itself pixel-faithfully: identical silhouette, angle, position, scale, framing, white paint, windows (keep windows opaque), mirrors, tyres, undercarriage, grille, logos and details. Do not generate a new van or alter perspective. Keep the original landscape canvas 1092x604 and preserve exact vehicle placement so this frame aligns with its rotation sequence. No shadow, no background, no checkerboard baked into the image. Output a single clean transparent PNG cutout, antialiased vehicle edges.",
+  "frames": [
+    {
+      "frame": "00",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-4847de97-c744-4144-88ec-2a9dd2930d33.png"
+    },
+    {
+      "frame": "03",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-0d93091c-1110-4202-9a08-45162fbca4f7.png"
+    },
+    {
+      "frame": "01",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-ced74fc9-0cd5-49ea-a936-290d1ef3a49c.png"
+    },
+    {
+      "frame": "04",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-cf7ede73-0b0f-4908-b3ef-3b197a28c17c.png"
+    },
+    {
+      "frame": "06",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-b0bf9301-6ad6-4135-987e-2d51f3ce1d3e.png"
+    },
+    {
+      "frame": "05",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-e2fbb110-74ca-41be-b440-79e04bad9802.png"
+    },
+    {
+      "frame": "02",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-deeb995a-f44d-4430-9904-88e74a6a869e.png"
+    },
+    {
+      "frame": "07",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-3a66b2f3-58f0-4598-8678-434b2806c583.png"
+    },
+    {
+      "frame": "08",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-02715bdb-dc06-44e2-9d9f-adcb043df261.png"
+    },
+    {
+      "frame": "09",
+      "path": "C:\\Users\\Admin\\.codex\\generated_images\\01a24bba-dd4b-79e0-bdc6-de54d82db02a\\exec-0d151bcb-ab47-4a44-a2e9-55ef86b0e7de.png"
+    }
+  ]
+}

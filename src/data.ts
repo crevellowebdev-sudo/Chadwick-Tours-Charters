@@ -82,33 +82,33 @@ export const destinations = [
 ];
 export const vehicles = [
   {
-    name: "Prevost Motorcoach",
-    short: "Motorcoach",
+    name: "Prevost H3-45 Motorcoach",
+    short: "Prevost H3-45 Motorcoach",
     capacity: 54,
     image: "prevost",
     description:
-      "Our Prevost Motorcoach accommodates up to 54 passengers. Get in touch to discuss transportation for your group.",
-    alt: "Client-supplied reference image of a white Prevost motorcoach",
+      "Our Prevost H3-45 Motorcoach accommodates up to 54 passengers. Get in touch to discuss transportation for your group.",
+    alt: "Client-supplied reference image of a white Prevost H3-45 Motorcoach",
     note: "Supplied vehicle reference image. Photography to be confirmed.",
   },
   {
-    name: "Mercedes-Benz Sprinter 2500",
-    short: "Mercedes-Benz Sprinter",
+    name: "Mercedes Benz Sprinter 2500",
+    short: "Mercedes Benz Sprinter 2500",
     capacity: 14,
     image: "sprinter",
     description:
-      "Our Mercedes-Benz Sprinter 2500 accommodates up to 14 passengers for tours and private group transportation.",
-    alt: "Authentic Chadwick black Mercedes-Benz Sprinter beside a tree-lined driveway",
+      "Our Mercedes Benz Sprinter 2500 accommodates up to 14 passengers for tours and private group transportation.",
+    alt: "Authentic Chadwick black Mercedes Benz Sprinter 2500 beside a tree-lined driveway",
     note: "Chadwick vehicle photography.",
   },
   {
-    name: "Ford E-350 Econoline Passenger Van",
-    short: "Ford Passenger Van",
+    name: "Ford 350",
+    short: "Ford 350",
     capacity: 14,
     image: "ford",
     description:
-      "Our Ford E-350 Econoline Passenger Van accommodates up to 14 passengers. Tell us where your group needs to go.",
-    alt: "Authentic Chadwick Ford E-350 passenger van parked outside a church",
+      "Our Ford 350 accommodates up to 14 passengers. Tell us where your group needs to go.",
+    alt: "Authentic Chadwick Ford 350 passenger van parked outside a church",
     note: "Chadwick vehicle photography.",
   },
 ];

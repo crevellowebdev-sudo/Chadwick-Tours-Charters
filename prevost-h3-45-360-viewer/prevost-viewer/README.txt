@@ -1,0 +1,1 @@
+Open index.html using Live Server. 36 AI-generated views, approximate 10-degree steps. Frames are cropped from a 1254 x 1254 contact sheet; not native HD. Cursor, touch and keyboard controls included.

@@ -1,0 +1,182 @@
+{
+  "falls-authentic": {
+    "width": 726,
+    "height": 928,
+    "sources": [
+      {
+        "src": "/images/falls-authentic.webp",
+        "width": 726
+      }
+    ]
+  },
+  "ford": {
+    "width": 1440,
+    "height": 1440,
+    "sources": [
+      {
+        "src": "/images/ford.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "hamilton": {
+    "width": 1122,
+    "height": 1402,
+    "sources": [
+      {
+        "src": "/images/hamilton.webp",
+        "width": 1122
+      }
+    ]
+  },
+  "hero": {
+    "width": 1200,
+    "height": 627,
+    "sources": [
+      {
+        "src": "/images/hero.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "journey": {
+    "width": 1600,
+    "height": 1200,
+    "sources": [
+      {
+        "src": "/images/journey.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "kingston": {
+    "width": 1122,
+    "height": 1402,
+    "sources": [
+      {
+        "src": "/images/kingston.webp",
+        "width": 1122
+      }
+    ]
+  },
+  "montreal": {
+    "width": 1122,
+    "height": 1402,
+    "sources": [
+      {
+        "src": "/images/montreal.webp",
+        "width": 1122
+      }
+    ]
+  },
+  "niagara-lake": {
+    "width": 1800,
+    "height": 1350,
+    "sources": [
+      {
+        "src": "/images/niagara-lake.webp",
+        "width": 1800
+      }
+    ]
+  },
+  "niagara": {
+    "width": 1122,
+    "height": 1402,
+    "sources": [
+      {
+        "src": "/images/niagara.webp",
+        "width": 1122
+      }
+    ]
+  },
+  "ottawa": {
+    "width": 1122,
+    "height": 1402,
+    "sources": [
+      {
+        "src": "/images/ottawa.webp",
+        "width": 1122
+      }
+    ]
+  },
+  "prevost": {
+    "width": 1672,
+    "height": 941,
+    "sources": [
+      {
+        "src": "/images/prevost.webp",
+        "width": 1672
+      }
+    ]
+  },
+  "quebec": {
+    "width": 1122,
+    "height": 1402,
+    "sources": [
+      {
+        "src": "/images/quebec.webp",
+        "width": 1122
+      }
+    ]
+  },
+  "sprinter": {
+    "width": 1184,
+    "height": 710,
+    "sources": [
+      {
+        "src": "/images/sprinter.webp",
+        "width": 1184
+      }
+    ]
+  },
+  "toronto-panorama": {
+    "width": 1200,
+    "height": 627,
+    "sources": [
+      {
+        "src": "/images/toronto-panorama.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "toronto": {
+    "width": 1122,
+    "height": 1402,
+    "sources": [
+      {
+        "src": "/images/toronto.webp",
+        "width": 1122
+      }
+    ]
+  },
+  "travellers": {
+    "width": 1152,
+    "height": 1152,
+    "sources": [
+      {
+        "src": "/images/travellers.webp",
+        "width": 1152
+      }
+    ]
+  },
+  "vineyard": {
+    "width": 1122,
+    "height": 1402,
+    "sources": [
+      {
+        "src": "/images/vineyard.webp",
+        "width": 1122
+      }
+    ]
+  },
+  "windsor": {
+    "width": 1122,
+    "height": 1402,
+    "sources": [
+      {
+        "src": "/images/windsor.webp",
+        "width": 1122
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "frameCount": 36,
+  "width": 1280,
+  "height": 720,
+  "totalBytes": 1012464,
+  "method": "Built-in image enhancement and background cleanup; WebP export at quality 88.",
+  "originals": "prevost-h3-45-360-viewer/prevost-viewer/frames",
+  "upperBackgroundMinimumChannelValue": 253,
+  "prompt": "Edit target: this exact original frame of the white Prevost H3-45 motorcoach 360-degree sequence. UPSCALE ONLY with conservative photographic detail recovery to about 4x resolution, 1280 x 720 pixels, exact 16:9 landscape canvas. Preserve EXACT vehicle identity, silhouette, camera angle, orientation, perspective, position and size within the full original frame. Do NOT zoom, crop, recenter or rotate. Keep THREE axles (one front, two rear), all wheels and their positions, white lower body, black tinted upper windows and windshield, mirrors, doors, baggage compartment seams, vents, lights, bumpers and trim exactly as in the original. Preserve visible PREVOST lettering verbatim where present. Do not invent or redesign details. Improve photographic sharpness and reduce compression fuzz without stylization. Clean ONLY the empty backdrop: remove floating specks, dark dots, stray marks and rectangular edges to create a smooth seamless pure white (#ffffff) studio background. Preserve the realistic soft ground shadow beneath the coach. No new objects, text or watermarks. This is one frame among 36: matching its original proportions and framing is critical for consistent rotation. Return the single cleaned enhanced frame.",
+  "note": "AI enhancement reconstructs small details. Original files retained for comparison."
+}

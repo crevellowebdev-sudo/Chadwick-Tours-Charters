@@ -1,0 +1,11 @@
+{
+  "frameCount": 36,
+  "width": 1472,
+  "height": 828,
+  "totalBytes": 1262762,
+  "method": "Built-in image enhancement and background cleanup; WebP export at quality 88.",
+  "originals": "mercedes-sprinter-360-viewer/sprinter-viewer/frames",
+  "upperBackgroundMinimumChannelValue": 253,
+  "prompt": "Edit target: this exact original frame of the black Mercedes-Benz Sprinter 2500 passenger van 360-degree rotation sequence. Upscale conservatively to approximately 4x resolution (1472 x 828 pixels, exact 16:9 landscape canvas). Preserve EXACT vehicle identity, angle, perspective, proportions, silhouette, position and size within the full original canvas: do not zoom in, crop, move or recenter the van. Keep the black paint and reflections, wheels and silver hubcaps, window and door count, mirrors, bumpers, headlights/taillights, Mercedes badges and the real roof antenna unchanged. Enhance photographic sharpness and suppress low-resolution compression fuzz without stylization. Clean ONLY the empty background: remove all floating dark dots, specks, stray marks, discolored patches and rectangular backdrop edges; make the backdrop smoothly seamless pure white (#ffffff). The real attached roof antenna must remain, while disconnected floating dots above/around it must be removed. Retain the soft realistic ground shadow directly beneath the van. No added objects, no text, no watermark. Consistency with the other 35 frames is critical: preserve this precise frame's orientation and composition. Return the single cleaned, upscaled frame.",
+  "note": "AI enhancement reconstructs small details. Original files retained for comparison."
+}

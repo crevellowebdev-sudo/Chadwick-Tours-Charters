@@ -1,0 +1,519 @@
+{
+  "results": [
+    {
+      "width": 320,
+      "route": "/",
+      "controls": 45,
+      "overflow": false,
+      "issues": [
+        {
+          "label": "01Niagara Falls",
+          "reason": "content overflow",
+          "width": 130,
+          "content": 133
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 320,
+      "route": "/services/",
+      "controls": 36,
+      "overflow": false,
+      "issues": [
+        {
+          "label": "03Private Charter",
+          "reason": "outside viewport",
+          "left": 257.75,
+          "right": 397.234375
+        },
+        {
+          "label": "04Corporate Events",
+          "reason": "outside viewport",
+          "left": 397.234375,
+          "right": 549.40625
+        },
+        {
+          "label": "05Special Events",
+          "reason": "outside viewport",
+          "left": 549.40625,
+          "right": 687.578125
+        },
+        {
+          "label": "06Shuttles",
+          "reason": "outside viewport",
+          "left": 687.578125,
+          "right": 789.71875
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 320,
+      "route": "/about/",
+      "controls": 24,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 320,
+      "route": "/faq/",
+      "controls": 35,
+      "overflow": false,
+      "issues": [
+        {
+          "label": "01What services does Chadwick Tours & Charters offer?",
+          "reason": "content overflow",
+          "width": 282,
+          "content": 286
+        },
+        {
+          "label": "02Will I have free time on the Niagara Falls tour?",
+          "reason": "content overflow",
+          "width": 282,
+          "content": 286
+        },
+        {
+          "label": "03Where can I get picked up for the Niagara Falls tour?",
+          "reason": "content overflow",
+          "width": 282,
+          "content": 286
+        },
+        {
+          "label": "04What can I expect on the Niagara wine tasting tour?",
+          "reason": "content overflow",
+          "width": 282,
+          "content": 286
+        },
+        {
+          "label": "05Can I book a private charter for a long-distance trip?",
+          "reason": "content overflow",
+          "width": 282,
+          "content": 286
+        },
+        {
+          "label": "06Do you provide transportation for corporate events and company outings?",
+          "reason": "content overflow",
+          "width": 282,
+          "content": 286
+        },
+        {
+          "label": "07Can I book transportation for a wedding, birthday, or anniversary?",
+          "reason": "content overflow",
+          "width": 282,
+          "content": 286
+        },
+        {
+          "label": "08Do you offer airport pickups and drop-offs?",
+          "reason": "content overflow",
+          "width": 282,
+          "content": 286
+        },
+        {
+          "label": "09How many passengers can your vehicles carry?",
+          "reason": "content overflow",
+          "width": 282,
+          "content": 286
+        },
+        {
+          "label": "10How do I book a tour or request a quote?",
+          "reason": "content overflow",
+          "width": 282,
+          "content": 286
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 320,
+      "route": "/contact/",
+      "controls": 37,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "controls": 45,
+      "overflow": false,
+      "issues": [
+        {
+          "label": "01Niagara Falls",
+          "reason": "content overflow",
+          "width": 161,
+          "content": 164
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "route": "/services/",
+      "controls": 36,
+      "overflow": false,
+      "issues": [
+        {
+          "label": "03Private Charter",
+          "reason": "outside viewport",
+          "left": 261.75,
+          "right": 401.234375
+        },
+        {
+          "label": "04Corporate Events",
+          "reason": "outside viewport",
+          "left": 401.234375,
+          "right": 553.40625
+        },
+        {
+          "label": "05Special Events",
+          "reason": "outside viewport",
+          "left": 553.40625,
+          "right": 691.578125
+        },
+        {
+          "label": "06Shuttles",
+          "reason": "outside viewport",
+          "left": 691.578125,
+          "right": 793.71875
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "route": "/about/",
+      "controls": 24,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "route": "/faq/",
+      "controls": 35,
+      "overflow": false,
+      "issues": [
+        {
+          "label": "01What services does Chadwick Tours & Charters offer?",
+          "reason": "content overflow",
+          "width": 344,
+          "content": 348
+        },
+        {
+          "label": "02Will I have free time on the Niagara Falls tour?",
+          "reason": "content overflow",
+          "width": 344,
+          "content": 348
+        },
+        {
+          "label": "03Where can I get picked up for the Niagara Falls tour?",
+          "reason": "content overflow",
+          "width": 344,
+          "content": 348
+        },
+        {
+          "label": "04What can I expect on the Niagara wine tasting tour?",
+          "reason": "content overflow",
+          "width": 344,
+          "content": 348
+        },
+        {
+          "label": "05Can I book a private charter for a long-distance trip?",
+          "reason": "content overflow",
+          "width": 344,
+          "content": 348
+        },
+        {
+          "label": "06Do you provide transportation for corporate events and company outings?",
+          "reason": "content overflow",
+          "width": 344,
+          "content": 348
+        },
+        {
+          "label": "07Can I book transportation for a wedding, birthday, or anniversary?",
+          "reason": "content overflow",
+          "width": 344,
+          "content": 348
+        },
+        {
+          "label": "08Do you offer airport pickups and drop-offs?",
+          "reason": "content overflow",
+          "width": 344,
+          "content": 348
+        },
+        {
+          "label": "09How many passengers can your vehicles carry?",
+          "reason": "content overflow",
+          "width": 344,
+          "content": 348
+        },
+        {
+          "label": "10How do I book a tour or request a quote?",
+          "reason": "content overflow",
+          "width": 344,
+          "content": 348
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 390,
+      "route": "/contact/",
+      "controls": 37,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 768,
+      "route": "/",
+      "controls": 46,
+      "overflow": false,
+      "issues": [
+        {
+          "label": "01Niagara Falls",
+          "reason": "content overflow",
+          "width": 156,
+          "content": 159
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 768,
+      "route": "/services/",
+      "controls": 37,
+      "overflow": false,
+      "issues": [
+        {
+          "label": "05Special Events",
+          "reason": "outside viewport",
+          "left": 687.421875,
+          "right": 855.046875
+        },
+        {
+          "label": "06Shuttles",
+          "reason": "outside viewport",
+          "left": 855.046875,
+          "right": 974.640625
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 768,
+      "route": "/about/",
+      "controls": 25,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 768,
+      "route": "/faq/",
+      "controls": 36,
+      "overflow": false,
+      "issues": [
+        {
+          "label": "01What services does Chadwick Tours & Charters offer?",
+          "reason": "content overflow",
+          "width": 311,
+          "content": 315
+        },
+        {
+          "label": "02Will I have free time on the Niagara Falls tour?",
+          "reason": "content overflow",
+          "width": 311,
+          "content": 315
+        },
+        {
+          "label": "03Where can I get picked up for the Niagara Falls tour?",
+          "reason": "content overflow",
+          "width": 311,
+          "content": 315
+        },
+        {
+          "label": "04What can I expect on the Niagara wine tasting tour?",
+          "reason": "content overflow",
+          "width": 311,
+          "content": 315
+        },
+        {
+          "label": "05Can I book a private charter for a long-distance trip?",
+          "reason": "content overflow",
+          "width": 311,
+          "content": 315
+        },
+        {
+          "label": "06Do you provide transportation for corporate events and company outings?",
+          "reason": "content overflow",
+          "width": 311,
+          "content": 315
+        },
+        {
+          "label": "07Can I book transportation for a wedding, birthday, or anniversary?",
+          "reason": "content overflow",
+          "width": 311,
+          "content": 315
+        },
+        {
+          "label": "08Do you offer airport pickups and drop-offs?",
+          "reason": "content overflow",
+          "width": 311,
+          "content": 315
+        },
+        {
+          "label": "09How many passengers can your vehicles carry?",
+          "reason": "content overflow",
+          "width": 311,
+          "content": 315
+        },
+        {
+          "label": "10How do I book a tour or request a quote?",
+          "reason": "content overflow",
+          "width": 311,
+          "content": 315
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 768,
+      "route": "/contact/",
+      "controls": 38,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "route": "/",
+      "controls": 50,
+      "overflow": false,
+      "issues": [
+        {
+          "label": "01Niagara Falls",
+          "reason": "content overflow",
+          "width": 184,
+          "content": 187
+        }
+      ],
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "route": "/services/",
+      "controls": 41,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "route": "/about/",
+      "controls": 29,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "route": "/faq/",
+      "controls": 40,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "route": "/contact/",
+      "controls": 41,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "controls": 50,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "route": "/services/",
+      "controls": 41,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "route": "/about/",
+      "controls": 29,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "route": "/faq/",
+      "controls": 40,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "route": "/contact/",
+      "controls": 41,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "route": "/",
+      "controls": 50,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "route": "/services/",
+      "controls": 41,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "route": "/about/",
+      "controls": 29,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "route": "/faq/",
+      "controls": 40,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "route": "/contact/",
+      "controls": 41,
+      "overflow": false,
+      "issues": [],
+      "violations": []
+    }
+  ],
+  "errors": []
+}

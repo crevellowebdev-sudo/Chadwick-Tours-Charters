@@ -211,10 +211,42 @@ main:focus {
 .section-label.is-light .label-line {
   background: var(--amber);
 }
+/* Rounded corners for standalone imagery. */
+img,
+video,
+.photo,
+.journey-photo-sequence,
+.journey-photo-track figure,
+.fleet-image-wrap {
+  border-radius: 20px;
+}
+
+/* Background media stays flush with its section edges. */
+.home-hero,
+.page-hero,
+.hero-photo,
+.hero-video,
+.next-move,
+.next-move-photo,
+.next-move-photo img,
+.destination-visual,
+.destination-visual img,
+.destination-visual video {
+  border-radius: 0;
+}
+
 .photo {
   position: relative;
   overflow: hidden;
 }
+
+.journey-photo-sequence,
+.journey-photo-track,
+.journey-photo-track figure,
+.journey-photo-track img {
+  border-radius: 0;
+}
+
 .photo img {
   width: 100%;
   height: 100%;
@@ -222,11 +254,12 @@ main:focus {
 }
 .button {
   min-height: 52px;
+  max-width: 100%;
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 0 20px;
+  padding: 12px 20px;
   font-size: var(--type-ui);
   line-height: 1.3;
   font-weight: 600;
@@ -264,6 +297,7 @@ main:focus {
   border-color: var(--amber);
 }
 .button-arrow {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -285,11 +319,17 @@ main:focus {
   align-items: center;
   justify-content: space-between;
   min-height: 45px;
-  min-width: 200px;
+  min-width: min(200px, 100%);
+  max-width: 100%;
   gap: 32px;
   border-bottom: 1px solid #91969d;
   font-size: var(--type-ui);
   font-weight: 600;
+}
+.button > span:first-child,
+.text-link > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .text-link svg {
   transition: transform 250ms;
@@ -337,6 +377,9 @@ main:focus {
 }
 .site-header.header-hidden {
   transform: translateY(-102%);
+}
+.site-header.header-hidden:focus-within {
+  transform: translateY(0);
 }
 .brand {
   width: 242px;
@@ -488,6 +531,14 @@ main:focus {
   background: var(--navy);
 }
 .hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.hero-video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -844,7 +895,7 @@ main:focus {
   min-height: 62px;
   width: 100%;
   display: grid;
-  grid-template-columns: 22px 1fr 18px;
+  grid-template-columns: 22px minmax(0, 1fr) 18px;
   align-items: center;
   gap: 15px;
   text-align: left;
@@ -861,6 +912,8 @@ main:focus {
   font-size: var(--type-caption);
 }
 .destination-index button svg {
+  width: 100%;
+  max-width: 18px;
   opacity: 0;
   transform: translate(-4px, 4px);
   transition:
@@ -875,7 +928,8 @@ main:focus {
   color: var(--amber);
 }
 .destination-index button.is-active svg,
-.destination-index button:hover svg {
+.destination-index button:hover svg,
+.destination-index button:focus-visible svg {
   opacity: 1;
   transform: none;
 }
@@ -896,6 +950,14 @@ main:focus {
   height: 100%;
   object-fit: cover;
   object-position: 50% 45%;
+}
+.destination-video {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+.destination-video.is-active.is-ready {
+  opacity: 1;
 }
 .destination-image-shade {
   position: absolute;
@@ -1097,6 +1159,95 @@ main:focus {
   color: #50545b;
   background: #f8f7f4dd;
   padding: 4px;
+}
+.fleet-image-ford {
+  background: #fafafa;
+}
+.fleet-image-sprinter {
+  background: white;
+}
+.vehicle360-viewer {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px;
+}
+.vehicle360-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.vehicle360-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.vehicle360-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  visibility: hidden;
+}
+.vehicle360-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 4px 8px;
+  background: var(--navy);
+  color: var(--paper);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+.vehicle360-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.vehicle360-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--navy);
+  background: white;
+  cursor: pointer;
+}
+.vehicle360-controls button:hover {
+  background: var(--amber);
+}
+.vehicle360-controls output {
+  min-width: 84px;
+  text-align: center;
+  font-size: 12px;
+}
+.vehicle360-controls .vehicle360-play[data-playing="true"] {
+  background: var(--amber);
+  border-color: var(--amber);
+}
+.vehicle360-viewer > p {
+  margin: 6px 0 0;
+  color: var(--ink-muted);
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
 }
 .fleet-specification {
   padding-bottom: 20px;
@@ -1386,6 +1537,9 @@ main:focus {
 }
 .service-jump-nav a:hover {
   background: var(--amber);
+}
+.service-jump-nav a:hover .mono {
+  color: var(--navy);
 }
 .service-block {
   scroll-margin-top: 110px;
@@ -1831,7 +1985,7 @@ main:focus {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
+  width: 100%;
   height: 28px;
 }
 .faq-item.is-open .faq-indicator {
@@ -2546,7 +2700,7 @@ main:focus {
   .destination-index button {
     min-height: 54px;
     font-size: var(--type-ui);
-    grid-template-columns: 16px 1fr 15px;
+    grid-template-columns: 16px minmax(0, 1fr) 15px;
   }
   .destination-caption h3 {
     font-size: 12vw;
@@ -2627,19 +2781,20 @@ main:focus {
     font-size: 12vw;
   }
   .service-jump-nav {
-    overflow-x: auto;
-    scrollbar-width: thin;
-    justify-content: start;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     padding-inline: var(--gutter);
   }
   .service-jump-nav a {
-    flex: none;
+    min-width: 0;
+    white-space: normal;
     min-height: 66px;
     font-size: var(--type-ui);
-    padding-inline: 20px;
+    padding-inline: 10px;
   }
   .service-jump-nav a:first-child {
-    padding-left: 0;
+    padding-left: 10px;
   }
   .service-feature-copy h3 {
     font-size: 30px;
@@ -3061,6 +3216,9 @@ main:focus {
     font-size: var(--type-ui);
     gap: 9px;
   }
+  .destination-index button > span:not(.mono) {
+    overflow-wrap: anywhere;
+  }
   .destination-index button .mono {
     font-size: var(--type-caption);
   }
@@ -3265,10 +3423,13 @@ main:focus {
       linear-gradient(90deg, #000a1b9c, #000a1b24),
       linear-gradient(0deg, #000a1bcd, transparent);
   }
+  .service-jump-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .service-jump-nav a {
     min-height: 61px;
     font-size: var(--type-caption);
-    padding-inline: 18px;
+    padding-inline: 10px;
     gap: 8px;
   }
   .service-block {
@@ -3751,6 +3912,257 @@ main:focus {
   outline: 3px solid var(--paper);
   outline-offset: 3px;
   box-shadow: 0 0 0 6px var(--navy);
+}
+
+/* Center the mobile introduction and actions while preserving readable body copy. */
+@media (max-width: 640px) {
+  .section-label {
+    justify-content: center;
+    text-align: center;
+  }
+  .section-label > span:last-child {
+    min-width: 0;
+  }
+  .button {
+    display: flex;
+    width: min(100%, 360px);
+    min-height: 52px;
+    justify-content: center;
+    margin-inline: auto;
+    text-align: center;
+    font-size: var(--type-ui);
+  }
+  .hero-content {
+    padding-top: 136px;
+    padding-bottom: 135px;
+    text-align: center;
+  }
+  .home-hero-shade {
+    background: linear-gradient(180deg, #000a1b88, #000a1bb3 42%, #000a1be6);
+  }
+  .page-hero-shade {
+    background: linear-gradient(180deg, #000a1b66, #000a1bcc);
+  }
+  .hero-concept {
+    justify-content: center;
+    letter-spacing: 0.09em;
+  }
+  .home-hero .hero-support,
+  .hero-invitation {
+    max-width: 36ch;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .hero-invitation p + p {
+    margin-top: 0;
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: min(100%, 340px);
+    margin-inline: auto;
+  }
+  .hero-actions .button {
+    width: 100%;
+    min-height: 52px;
+    font-size: var(--type-ui);
+    gap: 14px;
+    padding-inline: 17px;
+  }
+  .hero-scroll {
+    left: 50%;
+    width: max-content;
+    max-width: calc(100% - var(--gutter) * 2);
+    justify-content: center;
+    transform: translateX(-50%);
+    text-align: center;
+  }
+  .movement-heading h2,
+  .movement-copy > .mono,
+  .movement-copy h3,
+  .destination-heading,
+  .fleet-heading,
+  .fleet-specification h3,
+  .page-hero-content,
+  .service-feature-title h2,
+  .service-feature-copy > .mono,
+  .services-page h2,
+  .services-page h3,
+  .about-intro-copy h2,
+  .about-intro-copy .large-body,
+  .about-coverage-content h2,
+  .about-coverage-content .large-body,
+  .about-people-image > .mono,
+  .faq-intro,
+  .contact-intro h1,
+  .contact-intro-title,
+  .contact-tagline,
+  .form-heading > h2,
+  .form-heading > p:not(.delivery-note) {
+    text-align: center;
+  }
+  .movement-copy > .mono,
+  .service-feature-copy > .mono {
+    display: block;
+  }
+  .movement-copy .text-link {
+    display: flex;
+    width: fit-content;
+    margin-inline: auto;
+    gap: 16px;
+    text-align: center;
+  }
+  .destination-heading p,
+  .fleet-heading p,
+  .contact-tagline,
+  .contact-intro-title,
+  .contact-direct,
+  .contact-inquiry-description {
+    margin-inline: auto;
+  }
+  .capacity {
+    justify-content: center;
+  }
+  .gallery-controls {
+    justify-content: center;
+  }
+  .destination-caption h3 {
+    font-size: clamp(44px, 14vw, 88px);
+    text-align: center;
+  }
+  .gallery-controls button {
+    width: 44px;
+    height: 44px;
+  }
+  .fleet-bottomline {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+  }
+  .next-move {
+    height: auto;
+    min-height: 600px;
+    text-align: center;
+  }
+  .next-move-content {
+    padding-bottom: 60px;
+  }
+  .next-move h2 {
+    font-size: clamp(68px, 24vw, 140px);
+  }
+  .page-hero {
+    height: clamp(430px, 75svh, 560px);
+  }
+  .page-hero > .hero-rule {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .corporate-top {
+    justify-content: center;
+  }
+  .booking-note {
+    text-align: center;
+  }
+  .service-event .button {
+    font-size: var(--type-ui);
+  }
+  .service-event h2 {
+    font-size: clamp(44px, 16vw, 96px);
+  }
+  .service-last-link {
+    justify-content: center;
+    text-align: center;
+    min-height: 52px;
+    padding-bottom: 20px;
+  }
+  .experience-type {
+    justify-content: center;
+  }
+  .people-secondary {
+    margin-inline: auto;
+  }
+  .faq-intro .hero-support {
+    margin-inline: auto;
+  }
+  .faq-assistance > a {
+    justify-content: center;
+    margin-inline: auto;
+    min-height: 44px;
+    margin-top: 8px;
+  }
+  .contact-form-jump {
+    display: flex;
+    width: fit-content;
+    margin-inline: auto;
+  }
+  .contact-coverage {
+    justify-content: center;
+  }
+  .submit-button {
+    width: 100%;
+  }
+  .footer-top {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    text-align: center;
+  }
+  .footer-top h2 {
+    font-size: clamp(42px, 14vw, 80px);
+  }
+  .footer-cta {
+    width: 56px;
+    height: 56px;
+    margin: 0;
+  }
+  .footer-cta svg {
+    width: 36px;
+    height: 36px;
+  }
+  .footer-company {
+    text-align: center;
+  }
+  .footer-company .brand,
+  .footer-company p {
+    margin-inline: auto;
+  }
+  .footer-details nav,
+  .footer-contact {
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+  }
+  .footer-details nav a,
+  .footer-contact a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
+  .footer-policies {
+    justify-content: center;
+    gap: 4px 24px;
+  }
+  .footer-policies button {
+    min-height: 44px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+  }
+  .footer-bottom > span {
+    max-width: 100%;
+  }
+  .footer-bottom button {
+    min-height: 44px;
+  }
+  .terms-dialog-actions {
+    justify-content: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

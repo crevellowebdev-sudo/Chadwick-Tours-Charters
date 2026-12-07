@@ -1,0 +1,10 @@
+{
+  "frameCount": 36,
+  "width": 1092,
+  "height": 604,
+  "totalBytes": 1159368,
+  "method": "Built-in image enhancement tool; WebP export at quality 88.",
+  "originals": "ford-360-viewer/ford-viewer/frames",
+  "prompt": "Edit target: this original frame of a white Ford E-350 passenger van 360-degree sequence. UPSCALE ONLY to approximately 4x resolution, 1092 x 604 pixels, keeping the original landscape aspect ratio. Preserve EXACT vehicle geometry, camera angle, silhouette, position, size in frame, orientation, crop, window/door count and shapes, wheels and hubcaps, lights, grille, mirrors, white paint, background and shadows. Do NOT redesign, rotate, reframe, move, change perspective, add elements or stylize. Conservatively restore crisp natural photographic details and reduce compression fuzz. Keep white studio background clean. The frame must fit consistently with the other 35 original rotation frames: angle and framing fidelity are critical. Return this single enhanced frame only.",
+  "note": "AI enhancement reconstructs small details; original source sequence retained for comparison."
+}
