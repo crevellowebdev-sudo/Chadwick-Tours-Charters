@@ -14,10 +14,9 @@ npm run dev -- --host 0.0.0.0
 ```sh
 npx tsc --noEmit
 npm run build
-node scripts/static-heads.mjs
 ```
 
-Deploy `dist/`. The final command generates separate HTML heads for all five routes so social crawlers receive the correct title, description, canonical and Open Graph tags even without JavaScript. It does not server-render page content. Netlify-style SPA fallback is included in `public/_redirects`; configure the equivalent on other hosts. Keep `chadwicktours.com` or reconcile all SEO URLs if the production domain changes.
+Deploy `dist/`. The build also generates separate HTML heads for all five routes so social crawlers receive the correct title, description, canonical and Open Graph tags even without JavaScript. It does not server-render page content. `vercel.json` sets the Vite build, `dist` output directory and SPA rewrite so opening or refreshing `/services`, `/about`, `/faq` or `/contact` loads React Router instead of Vercel's 404. Netlify-style SPA fallback is included in `public/_redirects`. Keep `chadwicktours.com` or reconcile all SEO URLs if the production domain changes.
 
 Images, responsive image sources, videos and vehicle frames use content-based version URLs in production. Replacing a file changes its URL on the next build, preventing browsers from reusing older media with the same filename. The home hero uses `public/videos/hero.mp4` on every screen size; it does not use the separately exported `hero-4k.mp4`. Video posters and destination photo fallbacks are omitted so old still images do not flash before playback. Image descriptions remain accessible without displaying fallback text while loading.
 
