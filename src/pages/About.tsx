@@ -3,7 +3,6 @@ import {
   PageHero,
   PageMotion,
   Photo,
-  RouteDrawing,
   SectionLabel,
 } from "../components";
 import { quoteUrl } from "../data";
@@ -47,7 +46,6 @@ export default function About() {
             </p>
           </div>
         </div>
-        <RouteDrawing />
       </section>
       <section className="about-people section-container">
         <div className="about-people-image">

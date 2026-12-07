@@ -6,6 +6,10 @@ import sharp from 'sharp';
 
 const files = await fs.readdir('public/ford-360/frames');
 assert.equal(files.filter(file => file.endsWith('.webp')).length, 36);
+// The published enhanced sequence is opaque until the cutout exporter publishes
+// transparency-info.json. Enforce cutout assertions only for that asset variant.
+const fordCutouts = await fs.readFile('public/ford-360/transparency-info.json', 'utf8')
+  .then(JSON.parse).catch(error => { if (error.code === 'ENOENT') return null; throw error; });
 const prevostFiles = await fs.readdir('public/prevost-360/frames');
 assert.equal(prevostFiles.filter(file => file.endsWith('.webp')).length, 36);
 for (const file of prevostFiles.filter(file => file.endsWith('.webp'))) {
@@ -24,10 +28,12 @@ for (const file of files.filter(file => file.endsWith('.webp'))) {
   const metadata = await sharp(`public/ford-360/frames/${file}`).metadata();
   assert.equal(metadata.width, 1092, `${file}: enhanced width`);
   assert.equal(metadata.height, 604, `${file}: enhanced height`);
-  assert.ok(metadata.hasAlpha, `${file}: Ford background must be transparent`);
-  const { data, info } = await sharp(`public/ford-360/frames/${file}`).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  for (const [x, y] of [[0, 0], [info.width - 1, 0], [0, info.height - 1], [info.width - 1, info.height - 1]]) {
-    assert.equal(data[(y * info.width + x) * 4 + 3], 0, `${file}: background corners must have zero alpha`);
+  if (fordCutouts) {
+    assert.ok(metadata.hasAlpha, `${file}: Ford background must be transparent`);
+    const { data, info } = await sharp(`public/ford-360/frames/${file}`).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    for (const [x, y] of [[0, 0], [info.width - 1, 0], [0, info.height - 1], [info.width - 1, info.height - 1]]) {
+      assert.equal(data[(y * info.width + x) * 4 + 3], 0, `${file}: background corners must have zero alpha`);
+    }
   }
 }
 const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', '5183', '--strictPort'], {

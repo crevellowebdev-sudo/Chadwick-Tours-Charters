@@ -1,6 +1,6 @@
 /** Chadwick contact delivery. Deploy as a Web app: Execute as Me, access Anyone. */
 const CONTACT_CONFIG = Object.freeze({
-  recipient: 'rozelramos17@gmail.com', // Testing inbox. Change here for production.
+  recipient: 'chadwicktours@gmail.com', // Production inquiry inbox.
   brand: 'Chadwick Tours & Charters Inc.',
   website: 'https://chadwicktours.com',
   services: {
@@ -222,7 +222,7 @@ ${row('Phone number', '<a href="' + h(phoneLink) + '" style="color:#000a1b;text-
 </td></tr></table></body></html>`;
 }
 
-/** Run manually to authorize MailApp and send one clearly marked sample to the testing inbox. */
+/** Run manually to authorize MailApp and send one clearly marked sample to the configured inbox. */
 function sendTestEmail() {
   const q = validateInquiry_({
     name: 'Sample Guest', email: CONTACT_CONFIG.recipient, phone: '+1 647 555 0123',
@@ -236,7 +236,7 @@ function sendTestEmail() {
     body: plainEmail_(q), htmlBody: renderEmail_(q) });
 }
 
-/** Sends a client receipt preview only to the configured testing inbox. */
+/** Sends a client receipt preview only to the configured configured inbox. */
 function sendTestClientEmail() {
   sendClientConfirmation_(validateInquiry_({
     name: 'Sample Guest', email: CONTACT_CONFIG.recipient, phone: '+1 647 555 0123',

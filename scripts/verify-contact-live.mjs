@@ -48,7 +48,7 @@ try {
     console.log('Form error:', await page.locator('.form-error').innerText());
   }
   assert.ok(confirmed, 'Browser must receive confirmed delivery from Google. Do not automatically retry: email may already have been accepted.');
-  console.log('PASS: rebuilt Contact page submitted one live inquiry and received confirmed acceptance through cross-origin fetch. Check rozelramos17@gmail.com for inbox placement.');
+  console.log('PASS: rebuilt Contact page submitted one live inquiry and received confirmed acceptance through cross-origin fetch. Check chadwicktours@gmail.com for owner notification and the entered guest address for client confirmation.');
 } finally {
   await browser?.close();
   server.kill();

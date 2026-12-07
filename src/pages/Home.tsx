@@ -11,7 +11,6 @@ import {
   Button,
   NextMove,
   PageMotion,
-  RouteDrawing,
   SectionLabel,
   TextLink,
 } from "../components";
@@ -165,7 +164,7 @@ function DestinationExplorer() {
                   muted
                   loop
                   playsInline
-                  preload="auto"
+                  preload={isActive ? "metadata" : "none"}
                   aria-hidden="true"
                   onCanPlay={() => markReady(name)}
                   onPlaying={() => markReady(name)}
@@ -328,42 +327,57 @@ export default function Home() {
   return (
     <PageMotion className="home-page">
       <section className="home-hero">
-        <img
-          className="hero-photo"
-          {...imageProps('hero', '100vw')}
-          alt="Niagara Falls and the river winding through the Canadian autumn landscape"
-          fetchPriority="high"
-        />
+        <video
+          className="hero-video"
+          poster="/images/hero.webp"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+        >
+          <source
+            src="/videos/hero-4k.mp4"
+            type="video/mp4"
+            media="(min-width: 1024px)"
+          />
+          <source src="/videos/hero.mp4" type="video/mp4" />
+        </video>
         <div className="home-hero-shade" />
         <div className="hero-content">
           <div className="hero-concept">
             <span className="hero-rule" />
-            <span>BEYOND THE DESTINATION</span>
+            <span>CHADWICK TOURS &amp; CHARTERS</span>
           </div>
           <h1>
             <span className="hero-line">
-              <span>YOUR NEXT TRIP</span>
+              <span>Tours &amp; charters.</span>
             </span>
             <span className="hero-line">
-              <span>STARTS HERE.</span>
+              <span>Ontario &amp; Quebec.</span>
             </span>
           </h1>
           <p className="hero-support">
-            Explore Ontario and Quebec with Chadwick Tours &amp; Charters. From
-            sightseeing tours to private charters and shuttles, we help you get
-            where you’re going. Choose from passenger vans and a motorcoach with
-            seating for 14 to 54 passengers.
+            Sightseeing tours, private charters and shuttle services for your
+            group. Share your itinerary, and we’ll help you plan the journey.
           </p>
-          <div className="hero-invitation">
-            <p className="hero-invitation-title">Where would you like to go next?</p>
-            <p>Find a tour or let’s plan a trip around your itinerary.</p>
-          </div>
           <div className="hero-actions">
-            <Button to="/services/">Explore Our Services</Button>
-            <Button to={quoteUrl()} variant="text">
-              Request a Quote
+            <Button to={quoteUrl()}>Request a Quote</Button>
+            <Button to="/services/" variant="text">
+              Explore Our Services
             </Button>
           </div>
+          <dl className="hero-details">
+            <div>
+              <dt>GROUP SIZE</dt>
+              <dd>14–54 passengers</dd>
+            </div>
+            <div>
+              <dt>OUR FLEET</dt>
+              <dd>Passenger vans &amp; motorcoach</dd>
+            </div>
+          </dl>
         </div>
         <a
           href="#movement"
@@ -371,9 +385,17 @@ export default function Home() {
           aria-label="Discover the Chadwick journey"
         >
           <ArrowDown size={17} strokeWidth={1.5} />
-          <span className="mono">THE JOURNEY STARTS BELOW</span>
+          <span className="mono">DISCOVER CHADWICK</span>
         </a>
-        <div className="hero-edge-line" />
+        <svg
+          className="hero-wave-divider"
+          viewBox="0 0 1440 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M0 40C240 100 480 100 720 60S1200 0 1440 40V100H0Z" />
+        </svg>
       </section>
       <section className="movement-section section-container" id="movement">
         <SectionLabel number="02">Movement With Purpose</SectionLabel>
@@ -469,7 +491,6 @@ export default function Home() {
             <ArrowUpRight size={23} />
           </Link>
         </div>
-        <RouteDrawing />
       </section>
       <DestinationExplorer />
       <FleetShowroom />

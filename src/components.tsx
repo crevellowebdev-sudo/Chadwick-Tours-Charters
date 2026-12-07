@@ -133,29 +133,6 @@ export function Photo({
     </div>
   );
 }
-export function RouteDrawing({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      className={`route-drawing ${className}`}
-      viewBox="0 0 800 140"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        className="route-track"
-        d="M1 115H210c70 0 64-90 132-90h95c72 0 61 90 132 90h229"
-      />
-      <path
-        className="route-ink"
-        pathLength="1"
-        d="M1 115H210c70 0 64-90 132-90h95c72 0 61 90 132 90h229"
-      />
-      <circle cx="210" cy="115" r="5" />
-      <circle cx="570" cy="115" r="5" />
-    </svg>
-  );
-}
-
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -370,22 +347,6 @@ export function PageMotion({
               scrollTrigger: { trigger: el, start: "top 94%", once: true },
             }),
           );
-        gsap.utils.toArray<SVGElement>(".route-ink").forEach((el) =>
-          gsap.fromTo(
-            el,
-            { strokeDasharray: 1, strokeDashoffset: 1 },
-            {
-              strokeDashoffset: 0,
-              ease: "none",
-              scrollTrigger: {
-                trigger: el,
-                start: "top 95%",
-                end: "bottom 35%",
-                scrub: 1,
-              },
-            },
-          ),
-        );
       }, ref);
       return () => ctx.revert();
     });
@@ -476,11 +437,16 @@ export function PageHero({
 export function NextMove() {
   return (
     <section className="next-move">
-      <Photo
-        name="falls-authentic"
-        alt="Niagara Falls photographed by Chadwick"
-        className="next-move-photo"
-      />
+      <div className="photo next-move-photo" data-reveal="image">
+        <img
+          src="/images/h.png"
+          width={1671}
+          height={941}
+          alt="Passenger vans and a motorcoach overlooking Niagara Falls"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
       <div className="next-move-shade" />
       <div className="next-move-content">
         <SectionLabel number="05" light>

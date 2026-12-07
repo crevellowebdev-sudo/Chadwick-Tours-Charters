@@ -42,12 +42,12 @@ const sample = {
 const post = p => context.doPost({ parameter: p, postData: { length: new URLSearchParams(p).toString().length } });
 assert.equal(post(sample).ok, true);
 assert.equal(emails.length, 2);
-assert.equal(emails[0].to, 'rozelramos17@gmail.com');
+assert.equal(emails[0].to, 'chadwicktours@gmail.com');
 assert.equal(emails[0].replyTo, sample.email);
 assert.match(emails[0].subject, /Niagara Falls Tour/);
 assert.match(emails[0].htmlBody, /Reply to Sample Guest/);
 assert.equal(emails[1].to, sample.email);
-assert.equal(emails[1].replyTo, 'rozelramos17@gmail.com');
+assert.equal(emails[1].replyTo, 'chadwicktours@gmail.com');
 assert.match(emails[1].subject, /We received your inquiry/);
 assert.match(emails[1].htmlBody, /Niagara Falls Tour/);
 assert.ok(!emails[1].htmlBody.includes(sample.message), 'Client receipt does not echo submitted message');
@@ -90,7 +90,7 @@ assert.equal(post(sample).confirmationSent, true);
 assert.equal(emails.length, beforePartial + 2);
 cache.clear();
 assert.equal(post({ ...sample, name: 'Guest <b> & "Name"', message: '<img src=x onerror=alert(1)>\nHello', to: 'attacker@example.com' }).ok, true);
-assert.equal(emails.at(-2).to, 'rozelramos17@gmail.com');
+assert.equal(emails.at(-2).to, 'chadwicktours@gmail.com');
 assert.equal(emails.at(-1).to, sample.email);
 assert.ok(!emails.at(-1).htmlBody.includes('<img src=x'));
 assert.match(emails.at(-2).htmlBody, /&lt;img/);
@@ -147,6 +147,27 @@ try {
   assert.equal(payloads[0].get('termsAccepted'), 'yes');
   assert.ok(payloads[0].get('terms_version'));
   assert.ok(payloads[0].get('privacy_version'));
+  assert.equal(await page.evaluate(() => document.body.style.overflow), 'hidden', 'Success dialog locks page scrolling');
+  await page.getByRole('button', { name: 'Done', exact: true }).click();
+  await page.locator('.form-success').waitFor({ state: 'hidden' });
+  await page.waitForFunction(() => document.body.style.overflow !== 'hidden');
+  assert.notEqual(await page.evaluate(() => document.body.style.overflow), 'hidden', 'Done restores page scrolling');
+  for (const closeAction of ['close-button', 'escape']) {
+    await page.locator('#full-name').fill('Test Guest');
+    await page.locator('#email').fill('guest@example.com');
+    await page.locator('#phone').fill('647-555-0123');
+    await page.locator('#service').selectOption('private-charter');
+    await page.locator('#message').fill('TEST ONLY: simulated dialog close check.');
+    await page.locator('#terms-accepted').check();
+    await send.click();
+    await page.locator('.form-success').waitFor();
+    if (closeAction === 'escape') await page.keyboard.press('Escape');
+    else await page.getByRole('button', { name: 'Close success message' }).click();
+    await page.locator('.form-success').waitFor({ state: 'hidden' });
+    await page.waitForFunction(() => document.body.style.overflow !== 'hidden');
+    assert.notEqual(await page.evaluate(() => document.body.style.overflow), 'hidden', `${closeAction} restores scrolling`);
+    assert.equal(await send.isEnabled(), true, 'A new inquiry remains available');
+  }
   // Review the actual email renderer at desktop and narrow widths.
   await fs.mkdir('qa', { recursive: true });
   await page.setContent(emails[0].htmlBody);

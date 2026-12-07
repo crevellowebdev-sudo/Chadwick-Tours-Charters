@@ -21,22 +21,27 @@ Deploy `dist/`. The final command generates separate HTML heads for all five rou
 
 ## Form Delivery
 
-The contact form uses Google Apps Script with a branded HTML email and **rozelramos17@gmail.com** as the testing recipient. Follow [the deployment guide](google-apps-script/README.md), deploy `Code.gs`, then set `VITE_GOOGLE_SCRIPT_URL` in `.env.local` and rebuild. No secret key belongs in browser code.
+The contact form uses Google Apps Script with a branded HTML email and **chadwicktours@gmail.com** as the recipient. Follow [the deployment guide](google-apps-script/README.md), deploy `Code.gs`, then set `VITE_GOOGLE_SCRIPT_URL` in `.env.local` and rebuild. No secret key belongs in browser code.
 
 Without a configured endpoint, the form validates normally, preserves the visitor's content, clearly states that nothing has been sent and offers a populated email draft. It never fabricates success. Real inbox delivery must be tested after account configuration.
 
 ## Browser QA
 
-With the development server running:
+With Chrome installed and the development server running at `http://127.0.0.1:5173`:
 
 ```sh
-npx playwright install --with-deps chromium
-node scripts/qa.mjs
+node scripts/check-responsive.mjs
+node scripts/check-control-actions.mjs
+node scripts/check-control-links.mjs
+node scripts/check-control-visibility.mjs
+node scripts/audit-site.mjs
+node scripts/test-contact.mjs
+node scripts/test-ford-viewer.mjs
 ```
 
-The script checks all five pages at the eight requested widths, captures desktop/mobile screenshots, runs ten automated WCAG scans, and exercises keyboard/touch galleries, fleet controls, FAQ accordions, navigation focus, service CTA routing, required-field validation, honest unconfigured delivery and acceptance/rejection fixtures. The test-only script URL exists solely in an ephemeral second Vite process with intercepted network requests. It never sends an email. Run `node scripts/test-contact.mjs` for focused script and form integration checks.
+These checks cover all five pages, 65 mobile/tablet/desktop and landscape layouts, links and section anchors, animated control visibility, keyboard navigation, service-specific quote routing, FAQs, policy downloads, image/font loading, video playback, automated WCAG scans, and the three fleet viewers. Contact tests use mocked Google services and intercepted requests to test validation, delivery failure, retries and confirmed success. The extended site audit blocks all submissions. These commands do not send real email; do not run `verify-contact-live.mjs --send-test` for routine QA.
 
-Results: `qa/report.json`, `qa/accessibility.json`, and `qa/screenshots/`. Automated accessibility checks are not a substitute for a manual assistive-technology audit.
+Results: `qa/responsive-audit.json`, `qa/control-actions.json`, `qa/control-links.json`, `qa/control-visibility.json`, `qa/site-audit.json`, and screenshots under `qa/`. Automated accessibility checks are not a substitute for a manual assistive-technology audit.
 
 ## Project Map
 

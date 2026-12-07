@@ -5,7 +5,6 @@ import {
   PageHero,
   PageMotion,
   Photo,
-  RouteDrawing,
   SectionLabel,
 } from "../components";
 import { quoteUrl, services } from "../data";
@@ -109,11 +108,16 @@ export default function Services() {
               <Button to={quoteUrl(charter.id)}>{charter.cta}</Button>
             </div>
           </div>
-          <Photo
-            name="sprinter"
-            alt="Chadwick's Mercedes-Benz Sprinter for private group transportation"
-            className="charter-photo"
-          />
+          <div className="photo charter-photo" data-reveal="image">
+            <img
+              src="/images/t.png"
+              width={1672}
+              height={941}
+              alt="Passenger vans and a motorcoach at Niagara Falls for private group transportation"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
         </div>
       </section>
       <section
@@ -154,11 +158,16 @@ export default function Services() {
         className="service-event section-container service-block"
         id={event.id}
       >
-        <Photo
-          name="ford"
-          alt="Chadwick passenger van photographed outside a church"
-          className="event-photo"
-        />
+        <div className="photo event-photo" data-reveal="image">
+          <img
+            src="/images/r.png"
+            width={1672}
+            height={941}
+            alt="Passenger vans and a motorcoach beside Niagara Falls"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
         <div>
           <SectionLabel number="05">Special Event Transportation</SectionLabel>
           <h2 data-reveal="heading">
@@ -191,7 +200,6 @@ export default function Services() {
               </Button>
             </div>
           </div>
-          <RouteDrawing />
           <Link to={quoteUrl()} className="service-last-link">
             Not sure which service you need? Let&apos;s talk.
             <ArrowUpRight size={21} />
