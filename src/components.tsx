@@ -14,6 +14,7 @@ import { company, gmailComposeUrl, navigation, pageMeta, quoteUrl, services } fr
 import PolicyDialog from "./PolicyDialog";
 import type { PolicyName } from "./terms";
 import { imageProps } from "./imageProps";
+import { mediaUrl } from "./mediaUrl";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -60,7 +61,7 @@ export function Brand({ dark = false }: { dark?: boolean }) {
   return (
     <Link to="/" className="brand" aria-label="Chadwick Tours & Charters home">
       <img
-        src={`/images/logo-${dark ? "dark" : "light"}.png`}
+        src={mediaUrl(`/images/logo-${dark ? "dark" : "light"}.png`)}
         width="805"
         height="152"
         alt="Chadwick Tours and Charters Inc."
@@ -382,7 +383,6 @@ export function PageHero({
       {video ? (
         <video
           className="hero-video"
-          poster={`/images/${image}.webp`}
           autoPlay
           muted
           loop
@@ -390,7 +390,7 @@ export function PageHero({
           preload="metadata"
           aria-label={alt}
         >
-          <source src={`/videos/${video}.mp4`} type="video/mp4" />
+          <source src={mediaUrl(`/videos/${video}.mp4`)} type="video/mp4" />
         </video>
       ) : (
         <img
@@ -420,7 +420,7 @@ export function NextMove() {
     <section className="next-move">
       <div className="photo next-move-photo" data-reveal="image">
         <img
-          src="/images/h.png"
+          src={mediaUrl("/images/h.png")}
           width={1671}
           height={941}
           alt="Passenger vans and a motorcoach overlooking Niagara Falls"

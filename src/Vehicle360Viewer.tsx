@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react';
 import { imageProps } from './imageProps';
+import { mediaUrl } from './mediaUrl';
 
 const frameCount = 36;
 const autoFrameMs = 90;
@@ -10,7 +11,7 @@ const assets = {
   sprinter: { name: 'Mercedes-Benz Sprinter 2500', width: 1472, height: 828, color: 'Black' },
 };
 type Vehicle = keyof typeof assets;
-const frameUrl = (vehicle: Vehicle, frame: number) => `/${vehicle}-360/frames/${String(frame).padStart(2, '0')}.webp`;
+const frameUrl = (vehicle: Vehicle, frame: number) => mediaUrl(`/${vehicle}-360/frames/${String(frame).padStart(2, '0')}.webp`);
 
 export default function Vehicle360Viewer({ vehicle }: { vehicle: Vehicle }) {
   const asset = assets[vehicle];

@@ -17,6 +17,7 @@ import {
 } from "../components";
 import { destinations, quoteUrl, vehicles } from "../data";
 import { imageProps } from "../imageProps";
+import { mediaUrl } from "../mediaUrl";
 import Vehicle360Viewer from "../Vehicle360Viewer";
 
 const destinationVideos: Record<string, string> = {
@@ -32,8 +33,6 @@ const destinationVideos: Record<string, string> = {
 
 function DestinationExplorer() {
   const [active, setActive] = useState(0);
-  const [displayed, setDisplayed] = useState(0);
-  const [transition, setTransition] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const touchStart = useRef(0);
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
@@ -42,9 +41,6 @@ function DestinationExplorer() {
   const destination = destinations[active];
   const videoSrc = destinationVideos[destination.name];
   const showVideo = Boolean(videoSrc) && !failedVideos[destination.name];
-  useEffect(() => {
-    if (!showVideo || readyVideos[destination.name]) setDisplayed(active);
-  }, [active, destination.name, showVideo, readyVideos]);
   useEffect(() => {
     Object.entries(videoRefs.current).forEach(([name, el]) => {
       if (!el) return;
@@ -63,7 +59,6 @@ function DestinationExplorer() {
     const index = (next + destinations.length) % destinations.length;
     if (index === active) return;
     setActive(index);
-    setTransition((value) => value + 1);
   };
   const onKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let next = index;
@@ -139,18 +134,9 @@ function DestinationExplorer() {
             }}
             onTouchEnd={onTouchEnd}
           >
-            {!showVideo && (
-              <img
-                key={transition}
-                className={`destination-image ${transition ? "image-arrive" : ""}`}
-                {...imageProps(destination.image)}
-                alt={destination.alt}
-                loading="lazy"
-              />
-            )}
             {Object.entries(destinationVideos).map(([name, src]) => {
               const isActive = name === destination.name;
-              const isDisplayed = name === destinations[displayed].name && showVideo;
+              const isDisplayed = isActive && showVideo;
               return (
                 <video
                   key={name}
@@ -158,7 +144,7 @@ function DestinationExplorer() {
                     videoRefs.current[name] = el;
                   }}
                   className={`destination-image destination-video ${isDisplayed ? "is-active" : ""} ${readyVideos[name] ? "is-ready" : ""}`}
-                  src={src}
+                  src={mediaUrl(src)}
                   muted
                   loop
                   playsInline
@@ -222,7 +208,7 @@ function FleetShowroom() {
   useEffect(() => {
     vehicles.forEach((item) => {
       const image = new Image();
-      image.src = `/images/${item.image}.webp`;
+      image.src = mediaUrl(`/images/${item.image}.webp`);
     });
   }, []);
   const keyboard = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -390,7 +376,6 @@ export default function Home() {
       <section className="home-hero">
         <video
           className="hero-video"
-          poster="/images/hero.webp"
           autoPlay
           muted
           loop
@@ -398,12 +383,7 @@ export default function Home() {
           preload="metadata"
           aria-hidden="true"
         >
-          <source
-            src="/videos/hero-4k.mp4"
-            type="video/mp4"
-            media="(min-width: 1024px)"
-          />
-          <source src="/videos/hero.mp4" type="video/mp4" />
+          <source src={mediaUrl("/videos/hero.mp4")} type="video/mp4" />
         </video>
         <div className="home-hero-shade" />
         <div className="hero-content">
@@ -518,7 +498,7 @@ export default function Home() {
             <div className="journey-photo-track">
               <figure>
                 <img
-                  src="/images/spe.png"
+                  src={mediaUrl("/images/spe.png")}
                   width={1122}
                   height={1402}
                   alt="The departure: Chadwick's black Mercedes-Benz Sprinter on a tree-lined driveway"
@@ -528,7 +508,7 @@ export default function Home() {
               </figure>
               <figure>
                 <img
-                  src="/images/people.png"
+                  src={mediaUrl("/images/people.png")}
                   width={1448}
                   height={1086}
                   alt="The people: travellers sharing a Chadwick experience"
@@ -538,7 +518,7 @@ export default function Home() {
               </figure>
               <figure>
                 <img
-                  src="/images/gg.png"
+                  src={mediaUrl("/images/gg.png")}
                   width={1254}
                   height={1254}
                   alt="The journey with Chadwick Tours and Charters"
@@ -548,7 +528,7 @@ export default function Home() {
               </figure>
               <figure>
                 <img
-                  src="/images/desti.png"
+                  src={mediaUrl("/images/desti.png")}
                   width={1122}
                   height={1185}
                   alt="The destination with Chadwick Tours and Charters"

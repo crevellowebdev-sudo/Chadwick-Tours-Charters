@@ -134,6 +134,10 @@ textarea:focus-visible {
 img {
   display: block;
   max-width: 100%;
+  /* Prevent the browser painting alt text before an image loads or on failure.
+     The descriptive alt attribute remains available to screen readers. */
+  color: transparent;
+  font-size: 0;
 }
 svg {
   flex-shrink: 0;

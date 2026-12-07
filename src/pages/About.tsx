@@ -2,10 +2,10 @@ import {
   Button,
   PageHero,
   PageMotion,
-  Photo,
   SectionLabel,
 } from "../components";
 import { quoteUrl } from "../data";
+import { mediaUrl } from "../mediaUrl";
 
 export default function About() {
   return (
@@ -51,7 +51,7 @@ export default function About() {
         <div className="about-people-image">
           <div className="photo" data-reveal="image">
             <img
-              src="/images/gg.png"
+              src={mediaUrl("/images/gg.png")}
               width={1254}
               height={1254}
               alt="A shared travel experience with Chadwick Tours and Charters"
@@ -74,7 +74,7 @@ export default function About() {
           </p>
           <div className="photo people-secondary from-right" data-reveal="image">
             <img
-              src="/images/tete.png"
+              src={mediaUrl("/images/tete.png")}
               width={1448}
               height={1086}
               alt="Travelling with Chadwick Tours and Charters"

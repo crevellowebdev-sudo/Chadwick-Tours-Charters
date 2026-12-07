@@ -1,4 +1,5 @@
 import manifest from './image-manifest.json';
+import { mediaUrl } from './mediaUrl';
 
 type ImageEntry = {
   width: number;
@@ -11,8 +12,8 @@ export function imageProps(name: string, sizes = '(max-width: 767px) 100vw, 60vw
   const image = (manifest as Record<string, ImageEntry>)[name];
   if (!image) throw new Error(`Missing image metadata: ${name}`);
   return {
-    src: `/images/${name}.webp`,
-    srcSet: image.sources.map(source => `${source.src} ${source.width}w`).join(', '),
+    src: mediaUrl(`/images/${name}.webp`),
+    srcSet: image.sources.map(source => `${mediaUrl(source.src)} ${source.width}w`).join(', '),
     sizes,
     width: image.width,
     height: image.height,

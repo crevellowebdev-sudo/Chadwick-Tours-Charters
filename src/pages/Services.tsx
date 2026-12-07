@@ -8,6 +8,7 @@ import {
   SectionLabel,
 } from "../components";
 import { quoteUrl, services } from "../data";
+import { mediaUrl } from "../mediaUrl";
 
 export default function Services() {
   const [niagara, wine, charter, corporate, event, shuttle] = services;
@@ -110,7 +111,7 @@ export default function Services() {
           </div>
           <div className="photo charter-photo" data-reveal="image">
             <img
-              src="/images/t.png"
+              src={mediaUrl("/images/t.png")}
               width={1672}
               height={941}
               alt="Passenger vans and a motorcoach at Niagara Falls for private group transportation"
@@ -160,7 +161,7 @@ export default function Services() {
       >
         <div className="photo event-photo" data-reveal="image">
           <img
-            src="/images/r.png"
+            src={mediaUrl("/images/r.png")}
             width={1672}
             height={941}
             alt="Passenger vans and a motorcoach beside Niagara Falls"

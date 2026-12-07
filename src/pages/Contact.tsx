@@ -4,6 +4,7 @@ import { ArrowUpRight, Check, LoaderCircle, Mail, MapPin, Phone, X } from "lucid
 import { PageMotion, SectionLabel } from "../components";
 import { company, gmailComposeUrl, inquiryOptions } from "../data";
 import PolicyDialog from "../PolicyDialog";
+import { mediaUrl } from "../mediaUrl";
 import { termsVersion, privacyVersion, type PolicyName } from "../terms";
 
 type Fields = {
@@ -172,7 +173,7 @@ export default function Contact() {
           </p>
           <div className="photo contact-photo">
             <img
-              src="/images/yut.png"
+              src={mediaUrl("/images/yut.png")}
               width={1671}
               height={941}
               alt="Chadwick Tours and Charters transportation"
