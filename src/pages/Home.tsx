@@ -26,8 +26,8 @@ const destinationVideos: Record<string, string> = {
   Toronto: "/videos/toronto.mp4",
   Kingston: "/videos/yutt.mp4",
   Ottawa: "/videos/ottawa.mp4",
-  "Montréal": "/videos/montreal.mp4",
-  "Québec City": "/videos/quebec.mp4",
+  "Montréal": "/videos/montreal-short.mp4",
+  "Québec City": "/videos/tr.mp4",
 };
 
 function DestinationExplorer() {
