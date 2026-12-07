@@ -3,6 +3,7 @@ import {
   useRef,
   useState,
   type KeyboardEvent,
+  type PointerEvent,
   type TouchEvent,
 } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
@@ -23,14 +24,15 @@ const destinationVideos: Record<string, string> = {
   Windsor: "/videos/windsor.mp4",
   Hamilton: "/videos/hamilton.mp4",
   Toronto: "/videos/toronto.mp4",
-  Kingston: "/videos/kingston.mp4",
+  Kingston: "/videos/yutt.mp4",
   Ottawa: "/videos/ottawa.mp4",
+  "Montréal": "/videos/montreal.mp4",
   "Québec City": "/videos/quebec.mp4",
 };
 
 function DestinationExplorer() {
   const [active, setActive] = useState(0);
-  const [previous, setPrevious] = useState(0);
+  const [displayed, setDisplayed] = useState(0);
   const [transition, setTransition] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const touchStart = useRef(0);
@@ -40,6 +42,9 @@ function DestinationExplorer() {
   const destination = destinations[active];
   const videoSrc = destinationVideos[destination.name];
   const showVideo = Boolean(videoSrc) && !failedVideos[destination.name];
+  useEffect(() => {
+    if (!showVideo || readyVideos[destination.name]) setDisplayed(active);
+  }, [active, destination.name, showVideo, readyVideos]);
   useEffect(() => {
     Object.entries(videoRefs.current).forEach(([name, el]) => {
       if (!el) return;
@@ -57,7 +62,6 @@ function DestinationExplorer() {
   const select = (next: number) => {
     const index = (next + destinations.length) % destinations.length;
     if (index === active) return;
-    setPrevious(active);
     setActive(index);
     setTransition((value) => value + 1);
   };
@@ -135,13 +139,6 @@ function DestinationExplorer() {
             }}
             onTouchEnd={onTouchEnd}
           >
-            <img
-              className="destination-image previous-image"
-              {...imageProps(destinations[previous].image)}
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-            />
             {!showVideo && (
               <img
                 key={transition}
@@ -153,13 +150,14 @@ function DestinationExplorer() {
             )}
             {Object.entries(destinationVideos).map(([name, src]) => {
               const isActive = name === destination.name;
+              const isDisplayed = name === destinations[displayed].name && showVideo;
               return (
                 <video
                   key={name}
                   ref={(el) => {
                     videoRefs.current[name] = el;
                   }}
-                  className={`destination-image destination-video ${isActive ? "is-active" : ""} ${readyVideos[name] ? "is-ready" : ""}`}
+                  className={`destination-image destination-video ${isDisplayed ? "is-active" : ""} ${readyVideos[name] ? "is-ready" : ""}`}
                   src={src}
                   muted
                   loop
@@ -324,6 +322,69 @@ function FleetShowroom() {
 }
 
 export default function Home() {
+  const journeyGallery = useRef<HTMLDivElement>(null);
+  const journeyDrag = useRef<{ x: number; scrollLeft: number } | null>(null);
+  useEffect(() => {
+    const gallery = journeyGallery.current;
+    if (!gallery) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer = 0;
+    let hovered = false;
+    let touching = false;
+    const schedule = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        const bounds = gallery.getBoundingClientRect();
+        if (!reducedMotion.matches && !document.hidden && !hovered && !touching &&
+            !journeyDrag.current && !gallery.contains(document.activeElement) &&
+            bounds.top < window.innerHeight && bounds.bottom > 0) {
+          const count = gallery.querySelectorAll("figure").length;
+          const next = (Math.round(gallery.scrollLeft / gallery.clientWidth) + 1) % count;
+          gallery.scrollTo({ left: next * gallery.clientWidth, behavior: "smooth" });
+        }
+        schedule();
+      }, 5000);
+    };
+    const enter = (event: globalThis.PointerEvent) => {
+      if (event.pointerType === "mouse") hovered = true;
+      schedule();
+    };
+    const leave = () => { hovered = false; schedule(); };
+    const down = () => { touching = true; schedule(); };
+    const up = () => { touching = false; schedule(); };
+    gallery.addEventListener("pointerenter", enter);
+    gallery.addEventListener("pointerleave", leave);
+    gallery.addEventListener("pointerdown", down);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+    gallery.addEventListener("scroll", schedule, { passive: true });
+    gallery.addEventListener("focusout", schedule);
+    document.addEventListener("visibilitychange", schedule);
+    schedule();
+    return () => {
+      window.clearTimeout(timer);
+      gallery.removeEventListener("pointerenter", enter);
+      gallery.removeEventListener("pointerleave", leave);
+      gallery.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
+      gallery.removeEventListener("scroll", schedule);
+      gallery.removeEventListener("focusout", schedule);
+      document.removeEventListener("visibilitychange", schedule);
+    };
+  }, []);
+  const finishJourneyDrag = (event: PointerEvent<HTMLDivElement>) => {
+    if (!journeyDrag.current) return;
+    const gallery = event.currentTarget;
+    const target = Math.round(gallery.scrollLeft / gallery.clientWidth) * gallery.clientWidth;
+    journeyDrag.current = null;
+    gallery.classList.remove("is-dragging");
+    if (gallery.hasPointerCapture(event.pointerId)) gallery.releasePointerCapture(event.pointerId);
+    gallery.scrollTo({
+      left: target,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  };
   return (
     <PageMotion className="home-page">
       <section className="home-hero">
@@ -420,16 +481,46 @@ export default function Home() {
         </div>
         <div className="movement-story">
           <div
+            ref={journeyGallery}
             className="journey-photo-sequence movement-photo"
             role="region"
-            aria-label="The journey: departure, people and destination. Swipe or scroll horizontally on touch devices."
+            aria-label="Departure, people, journey and destination. Drag, swipe, scroll horizontally, or use the left and right arrow keys to browse images."
             tabIndex={0}
             data-reveal="image"
+            onDragStart={(event) => event.preventDefault()}
+            onPointerDown={(event) => {
+              if (event.pointerType !== "mouse" || event.button !== 0) return;
+              const gallery = event.currentTarget;
+              journeyDrag.current = { x: event.clientX, scrollLeft: gallery.scrollLeft };
+              gallery.classList.add("is-dragging");
+              gallery.setPointerCapture(event.pointerId);
+              gallery.focus({ preventScroll: true });
+              event.preventDefault();
+            }}
+            onPointerMove={(event) => {
+              if (!journeyDrag.current) return;
+              event.currentTarget.scrollLeft = journeyDrag.current.scrollLeft + journeyDrag.current.x - event.clientX;
+            }}
+            onPointerUp={finishJourneyDrag}
+            onPointerCancel={finishJourneyDrag}
+            onLostPointerCapture={finishJourneyDrag}
+            onKeyDown={(event) => {
+              if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+              event.preventDefault();
+              const gallery = event.currentTarget;
+              const index = Math.round(gallery.scrollLeft / gallery.clientWidth);
+              gallery.scrollTo({
+                left: (index + (event.key === "ArrowRight" ? 1 : -1)) * gallery.clientWidth,
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+              });
+            }}
           >
             <div className="journey-photo-track">
               <figure>
                 <img
-                  {...imageProps('sprinter')}
+                  src="/images/spe.png"
+                  width={1122}
+                  height={1402}
                   alt="The departure: Chadwick's black Mercedes-Benz Sprinter on a tree-lined driveway"
                   loading="lazy"
                 />
@@ -437,19 +528,33 @@ export default function Home() {
               </figure>
               <figure>
                 <img
-                  {...imageProps('travellers')}
-                  alt="The journey: two travellers enjoying their ride with Chadwick"
+                  src="/images/people.png"
+                  width={1448}
+                  height={1086}
+                  alt="The people: travellers sharing a Chadwick experience"
                   loading="lazy"
                 />
                 <figcaption className="mono">02 / THE PEOPLE</figcaption>
               </figure>
               <figure>
                 <img
-                  {...imageProps('falls-authentic')}
-                  alt="The destination: the spectacular waters of Niagara Falls"
+                  src="/images/gg.png"
+                  width={1254}
+                  height={1254}
+                  alt="The journey with Chadwick Tours and Charters"
                   loading="lazy"
                 />
-                <figcaption className="mono">03 / THE DESTINATION</figcaption>
+                <figcaption className="mono">03 / THE JOURNEY</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="/images/desti.png"
+                  width={1122}
+                  height={1185}
+                  alt="The destination with Chadwick Tours and Charters"
+                  loading="lazy"
+                />
+                <figcaption className="mono">04 / THE DESTINATION</figcaption>
               </figure>
             </div>
           </div>

@@ -742,19 +742,28 @@ video,
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
+  cursor: grab;
+}
+.journey-photo-sequence.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+.journey-photo-sequence img,
+.journey-photo-sequence figcaption {
+  user-select: none;
 }
 .journey-photo-sequence::-webkit-scrollbar {
   display: none;
 }
 .journey-photo-track {
   display: flex;
-  width: 300%;
+  width: 100%;
   height: 100%;
 }
 .journey-photo-track figure {
   position: relative;
-  flex: 0 0 calc(100% / 3);
-  width: calc(100% / 3);
+  flex: 0 0 100%;
+  width: 100%;
   height: 100%;
   margin: 0;
   overflow: hidden;
@@ -778,12 +787,6 @@ video,
   color: white;
   z-index: 1;
   font-size: var(--type-caption);
-}
-@media (min-width: 961px) and (prefers-reduced-motion: no-preference) {
-  .journey-photo-sequence {
-    overflow-x: hidden;
-    scroll-snap-type: none;
-  }
 }
 .movement-copy {
   max-width: 410px;
@@ -2096,7 +2099,9 @@ video,
 .contact-form-section {
   min-width: 0;
   padding: 158px var(--gutter) 64px clamp(32px, 5vw, 88px);
-  scroll-margin-top: 112px;
+}
+.contact-form-section#general-inquiries {
+  scroll-margin-top: -105px;
 }
 .form-heading > .mono {
   font-size: var(--type-caption);
@@ -3866,8 +3871,31 @@ video,
   box-shadow: 0 0 0 6px var(--navy);
 }
 
-/* Center the mobile introduction and actions while preserving readable body copy. */
+/* Center mobile content and actions. */
 @media (max-width: 640px) {
+  main,
+  .site-footer,
+  .terms-dialog {
+    text-align: center;
+  }
+  .destination-index button,
+  .fleet-tabs button,
+  .faq-item h2 button,
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    text-align: center;
+  }
+  .faq-answer p {
+    padding-inline: 33px;
+  }
+  .movement-copy,
+  .movement-intro p,
+  .destination-heading p,
+  .fleet-heading p,
+  .wine-copy p {
+    margin-inline: auto;
+  }
   .section-label {
     justify-content: center;
     text-align: center;
@@ -3880,6 +3908,8 @@ video,
     width: min(100%, 360px);
     min-height: 52px;
     justify-content: center;
+    align-self: center;
+    justify-self: center;
     margin-inline: auto;
     text-align: center;
     font-size: var(--type-ui);
@@ -4115,6 +4145,11 @@ video,
   .terms-dialog-actions {
     justify-content: center;
   }
+  .back-to-top {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
 }
 
 /* Homepage hero: a restrained service introduction with a clear booking action. */
@@ -4206,16 +4241,21 @@ video,
   }
   .home-page .hero-content {
     padding-block: 155px 140px;
+    text-align: center;
   }
   .home-page .hero-wave-divider {
     height: 50px;
   }
   .home-page .hero-scroll {
     bottom: 74px;
+    left: 50%;
+    transform: translateX(-50%);
+    justify-content: center;
   }
   .home-page .hero-concept {
     letter-spacing: 0.1em;
     gap: 10px;
+    justify-content: center;
   }
   .home-page .home-hero h1 {
     margin-top: 30px;
@@ -4224,18 +4264,22 @@ video,
   .home-page .home-hero .hero-support {
     line-height: 1.8;
     margin-top: 28px;
+    margin-inline: auto;
+    text-align: center;
   }
   .home-page .hero-actions {
     align-items: stretch;
     flex-direction: column;
     gap: 12px;
     margin-top: 28px;
+    margin-inline: auto;
   }
   .home-page .hero-actions .button {
     width: 100%;
-    justify-content: space-between;
+    margin-inline: auto;
+    justify-content: center;
     padding-inline: 20px;
-    text-align: left;
+    text-align: center;
   }
   .home-page .hero-actions .button--text {
     border: 1px solid #ffffff55;

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ArrowUpRight, Check, LoaderCircle, Mail, MapPin, Phone, X } from "lucide-react";
-import { PageMotion, Photo, SectionLabel } from "../components";
+import { PageMotion, SectionLabel } from "../components";
 import { company, gmailComposeUrl, inquiryOptions } from "../data";
 import PolicyDialog from "../PolicyDialog";
 import { termsVersion, privacyVersion, type PolicyName } from "../terms";
@@ -170,13 +170,16 @@ export default function Contact() {
             the General Inquiries form to ask a question or request a quote for
             your trip across Ontario or Quebec.
           </p>
-          <Photo
-            name="sprinter"
-            alt="Chadwick's Mercedes-Benz Sprinter, ready for the next journey"
-            className="contact-photo"
-            eager
-            reveal={false}
-          />
+          <div className="photo contact-photo">
+            <img
+              src="/images/yut.png"
+              width={1671}
+              height={941}
+              alt="Chadwick Tours and Charters transportation"
+              decoding="async"
+              fetchPriority="high"
+            />
+          </div>
           <p className="contact-coverage"><MapPin size={17} aria-hidden="true" /> Ontario &amp; Quebec, Canada</p>
         </aside>
         <section className="contact-form-section" id="general-inquiries" aria-labelledby="inquiry-heading">

@@ -49,10 +49,16 @@ export default function About() {
       </section>
       <section className="about-people section-container">
         <div className="about-people-image">
-          <Photo
-            name="travellers"
-            alt="Two Chadwick travellers smiling inside a passenger van"
-          />
+          <div className="photo" data-reveal="image">
+            <img
+              src="/images/gg.png"
+              width={1254}
+              height={1254}
+              alt="A shared travel experience with Chadwick Tours and Charters"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
           <span className="mono">REAL PEOPLE. SHARED EXPERIENCES.</span>
         </div>
         <div className="about-people-story">
@@ -66,11 +72,16 @@ export default function About() {
             with airport pickups and drop-offs. You can also join us for Niagara
             Falls sightseeing and wine tasting tours.
           </p>
-          <Photo
-            name="journey"
-            alt="A group of Chadwick travellers enjoying a stop together"
-            className="people-secondary from-right"
-          />
+          <div className="photo people-secondary from-right" data-reveal="image">
+            <img
+              src="/images/tete.png"
+              width={1448}
+              height={1086}
+              alt="Travelling with Chadwick Tours and Charters"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
         </div>
       </section>
       <section className="about-coverage">

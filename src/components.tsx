@@ -350,25 +350,6 @@ export function PageMotion({
       }, ref);
       return () => ctx.revert();
     });
-    media.add(
-      "(min-width: 961px) and (prefers-reduced-motion: no-preference)",
-      () => {
-        const ctx = gsap.context(() => {
-          if (!ref.current?.querySelector(".journey-photo-track")) return;
-          gsap.to(".journey-photo-track", {
-            xPercent: -200 / 3,
-            ease: "none",
-            scrollTrigger: {
-              trigger: ".movement-story",
-              start: "top 65%",
-              end: "bottom 25%",
-              scrub: 0.8,
-            },
-          });
-        }, ref);
-        return () => ctx.revert();
-      },
-    );
     const timer = window.setTimeout(() => ScrollTrigger.refresh(), 400);
     return () => {
       media.revert();

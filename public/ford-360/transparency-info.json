@@ -1,0 +1,10 @@
+{
+  "frameCount": 36,
+  "width": 1092,
+  "height": 604,
+  "totalBytes": 2079686,
+  "method": "Built-in imagegen background extraction; WebP with alpha at quality 92.",
+  "prompt": "Use case: background-extraction. Edit target: this exact Ford E-350 360-degree viewer frame. Remove ONLY the entire studio background, floor, all ground shadows, dark spots/marks and detached artifacts, replacing them with genuine alpha transparency. Preserve the van itself pixel-faithfully: identical silhouette, angle, position, scale, framing, white paint, windows (keep windows opaque), mirrors, tyres, undercarriage, grille, logos and details. Do not generate a new van or alter perspective. Keep the original landscape canvas 1092x604 and preserve exact vehicle placement so this frame aligns with its rotation sequence. No shadow, no background, no checkerboard baked into the image. Output a single clean transparent PNG cutout, antialiased vehicle edges.",
+  "opaqueBackup": ".asset-review/ford-360-before-transparency",
+  "note": "Background, floor shadows and detached artifacts removed from all rotation frames."
+}

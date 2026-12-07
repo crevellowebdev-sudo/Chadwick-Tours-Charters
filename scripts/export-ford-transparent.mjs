@@ -26,7 +26,8 @@ for (let index = 0; index < 36; index++) {
   let opaque = 0;
   for (let pixel = 3; pixel < data.length; pixel += 4) {
     if (data[pixel] === 0) transparent++;
-    if (data[pixel] === 255) opaque++;
+    // Imagegen cutouts commonly use alpha 254 for solid surfaces.
+    if (data[pixel] >= 250) opaque++;
   }
   assert.ok(transparent > info.width * info.height * 0.25, `${frame}: background must be removed`);
   assert.ok(opaque > info.width * info.height * 0.1, `${frame}: retain opaque vehicle pixels`);
