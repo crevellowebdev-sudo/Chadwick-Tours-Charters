@@ -2,7 +2,7 @@
 const CONTACT_CONFIG = Object.freeze({
   recipient: 'chadwicktours@gmail.com', // Production inquiry inbox.
   brand: 'Chadwick Tours & Charters Inc.',
-  website: 'https://chadwicktours.com',
+  website: 'https://chadwicktours.ca',
   services: {
     'niagara-falls-tour': 'Niagara Falls Tour',
     'wine-tasting': 'Wine Tasting',
@@ -172,7 +172,7 @@ function renderClientEmail_(q) {
 <table role="presentation" cellspacing="0" cellpadding="0"><tr><td bgcolor="#fcaf3b" style="border-radius:4px;mso-padding-alt:14px 24px"><a href="${h(reply)}" style="display:inline-block;padding:14px 24px;color:#000a1b;font-size:15px;font-weight:bold;text-decoration:none">Reply to our team &rarr;</a></td></tr></table>
 <p style="margin:20px 0 0;font-size:12px;line-height:20px;color:#60646b">This email acknowledges your inquiry. Your booking, availability and pricing are subject to confirmation.</p>
 </td></tr>
-<tr><td style="padding:20px 28px;background:#f8f7f4;border-top:1px solid #e7e6e6"><p style="margin:0;font-size:12px;line-height:22px;color:#60646b">Chadwick Tours &amp; Charters Inc.<br>Ontario &amp; Quebec, Canada<br><a href="${CONTACT_CONFIG.website}" style="color:#000a1b">chadwicktours.com</a> &middot; <a href="tel:+16478864503" style="color:#000a1b">647-886-4503</a></p></td></tr>
+<tr><td style="padding:20px 28px;background:#f8f7f4;border-top:1px solid #e7e6e6"><p style="margin:0;font-size:12px;line-height:22px;color:#60646b">Chadwick Tours &amp; Charters Inc.<br>Ontario &amp; Quebec, Canada<br><a href="${CONTACT_CONFIG.website}" style="color:#000a1b">chadwicktours.ca</a> &middot; <a href="tel:+16478864503" style="color:#000a1b">647-886-4503</a></p></td></tr>
 </table><p style="max-width:560px;margin:16px 0 0;font-size:11px;line-height:18px;color:#60646b">You received this confirmation because this email address was entered on the Chadwick contact form. If you did not submit an inquiry, you can disregard this email.</p>
 </td></tr></table></body></html>`;
 }
@@ -216,7 +216,7 @@ ${row('Phone number', '<a href="' + h(phoneLink) + '" style="color:#000a1b;text-
 <p style="margin:14px 0 0;color:#60646b;font-size:12px;line-height:20px">You can also use your email app's Reply button to contact the guest directly. This inquiry does not confirm a booking.</p></td></tr>
 <tr><td style="padding:20px 28px;background:#f8f7f4;border-top:1px solid #e7e6e6">
 <p style="margin:0 0 8px;font-size:12px;line-height:20px;color:#60646b">Terms accepted: Yes &middot; ${h(q.termsVersion)}<br>Privacy acknowledged and inquiry response consent: Yes &middot; ${h(q.privacyVersion)}</p>
-<p style="margin:0;font-size:12px;line-height:20px;color:#60646b">Chadwick Tours &amp; Charters Inc. &middot; Ontario &amp; Quebec, Canada<br><a href="${CONTACT_CONFIG.website}" style="color:#000a1b">chadwicktours.com</a> &middot; 647-886-4503</p>
+<p style="margin:0;font-size:12px;line-height:20px;color:#60646b">Chadwick Tours &amp; Charters Inc. &middot; Ontario &amp; Quebec, Canada<br><a href="${CONTACT_CONFIG.website}" style="color:#000a1b">chadwicktours.ca</a> &middot; 647-886-4503</p>
 </td></tr></table>
 <p style="max-width:560px;margin:16px 0 0;font-size:11px;line-height:18px;color:#60646b">Sent from the Chadwick website contact form. Guest details are provided for responding to this inquiry.</p>
 </td></tr></table></body></html>`;

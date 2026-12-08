@@ -2,7 +2,7 @@ export const company = {
   name: "Chadwick Tours & Charters Inc.",
   phone: "647-886-4503",
   email: "chadwicktours@gmail.com",
-  website: "https://chadwicktours.com",
+  website: "https://chadwicktours.ca",
 };
 export function gmailComposeUrl(subject = "", body = "") {
   const params = new URLSearchParams({ view: "cm", fs: "1", to: company.email });

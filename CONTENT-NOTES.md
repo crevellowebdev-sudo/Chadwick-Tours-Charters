@@ -8,7 +8,7 @@ All four Drive collections and the fleet/destination subfolders were inspected. 
 
 ## Copy Approval Required
 
-Verified facts come from the supplied user brief. Existing approved copy was recovered from `https://chadwicktours.com/` and `https://chadwicktours.com/about-us/`, including the 20 years of experience, friendly and courteous service, the Niagara free-time paragraph, and the company story. Old prices, reviews, departure times, phone numbers embedded in old marketing materials, and unsupported amenities were deliberately not carried forward.
+Verified facts come from the supplied user brief. Existing approved copy was recovered from the previous Chadwick website (home and about pages), including the 20 years of experience, friendly and courteous service, the Niagara free-time paragraph, and the company story. Old prices, reviews, departure times, phone numbers embedded in old marketing materials, and unsupported amenities were deliberately not carried forward.
 
 Without the handoff, exact copy and original CTA labels cannot be confirmed for Home, private services, fleet descriptions, About, Contact, or the ten FAQs. Short factual draft passages were used where no official copy was available. Those are held centrally in `src/data.ts` and in the relevant page files. The current website's FAQ contains template/lorem ipsum text and was not reused. The implemented ten FAQ questions and answers are explicitly draft, fact-based content and must be replaced with the handoff's original ten questions in their exact order before publication.
 
